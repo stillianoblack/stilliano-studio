@@ -61,7 +61,7 @@ export const homeOnlyWorkProjects: FeaturedWorkProject[] = [
 export const homeSelectedWork: HomeSelectedWorkItem[] = [
   {
     title: "HBCU GO",
-    category: "Head of Product",
+    category: "Head of Product & Design",
     image: "/images/Portfolio%20Cards/HBCUgo/HBCUgo_grid_stilliano.webp",
     href: "/work/hbcugo",
     imageAlt: "HBCU GO streaming platform",
@@ -69,7 +69,7 @@ export const homeSelectedWork: HomeSelectedWorkItem[] = [
   },
   {
     title: "Local Now",
-    category: "Product Manager",
+    category: "Product Design Lead",
     image: "/images/Selected%20Works/LocalNow/localnow-guide.webp",
     href: "https://localnow.com/",
     imageAlt: "Local Now free TV streaming experience",
@@ -77,7 +77,7 @@ export const homeSelectedWork: HomeSelectedWorkItem[] = [
   },
   {
     title: "Caiden's Courage",
-    category: "Founder",
+    category: "Director, Creative Technology",
     image: "/images/Heros/Caidencourage_Hero.webp",
     href: "/work/caidens-courage",
     imageAlt: "Caiden's Courage — original children's story world",
@@ -85,7 +85,7 @@ export const homeSelectedWork: HomeSelectedWorkItem[] = [
   },
   {
     title: "MontageCMS / Cutclass",
-    category: "Head of Product, Design, and Content",
+    category: "Head of Product & Design",
     image:
       "/images/Selected%20Works/MontageCMS/montageCMS_portfolio_cover%40caiden.webp",
     href: "/work/montagecms",
@@ -94,7 +94,7 @@ export const homeSelectedWork: HomeSelectedWorkItem[] = [
   },
   {
     title: "Amira",
-    category: "Interactive Product Manager",
+    category: "Interactive Creative Director",
     image: "/images/Heros/Amira_Hero.webp",
     href: "/work/amira-learning",
     imageAlt: "Amira learning experience",

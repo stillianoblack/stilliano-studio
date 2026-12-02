@@ -18,7 +18,7 @@ import homeStyles from "../home-editorial.module.css";
 export const metadata: Metadata = buildPageMetadata({
   title: "Storyteller",
   description:
-    "Stories and systems from T.D. Stills across entertainment, streaming, education, gaming, and emerging technology.",
+    "Stories and systems from Tarus D. Stills across entertainment, streaming, education, gaming, and emerging technology.",
   path: "/content-strategy",
 });
 

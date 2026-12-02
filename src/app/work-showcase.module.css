@@ -611,6 +611,48 @@ button.projectMediaCard {
   }
 }
 
+/* Portfolio listing: Caiden images keep their native proportions inside the shared grid. */
+.projectMediaGrid.portfolioNativeGrid {
+  height: auto;
+  max-height: none;
+  grid-template-rows: auto;
+}
+
+.projectMediaGrid.portfolioNativeGrid .projectMediaCard,
+.projectMediaGrid.portfolioNativeGrid .projectMediaCardWide {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1728 / 1117 !important;
+  border: none;
+  border-radius: clamp(10px, 1.25vw, 12px);
+  background: transparent;
+  box-shadow: none;
+}
+
+.projectMediaGrid.portfolioNativeGrid .projectMediaCard .projectMediaImage {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  .projectMediaGrid.portfolioNativeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projectMediaGrid.portfolioNativeGrid .projectMediaCard,
+  .projectMediaGrid.portfolioNativeGrid .projectMediaCardWide {
+    min-height: 0;
+  }
+
+  .projectMediaGrid.portfolioNativeGrid .projectMediaCardWide {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .projectMediaImage,
   .projectVideo {

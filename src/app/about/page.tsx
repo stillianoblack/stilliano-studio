@@ -16,23 +16,23 @@ export const metadata: Metadata = buildPageMetadata({
 const selectedExperience = [
   {
     org: "HBCU GO",
-    role: "Head of Product & Design / Streaming + CTV",
+    role: "Head of Product & Design",
   },
   {
     org: "Genius Sports",
-    role: "Principal Product / Fan Engagement",
+    role: "Principal Product Designer",
   },
   {
     org: "Amira Learning",
-    role: "Product / Education Technology",
+    role: "Interactive Creative Director",
   },
   {
     org: "MontageCMS / CutClass",
-    role: "Founder / Streaming Technology",
+    role: "Head of Product & Design",
   },
   {
     org: "Caiden’s Courage",
-    role: "Creator / Original IP",
+    role: "Director, Creative Technology",
   },
 ] as const;
 
@@ -47,26 +47,26 @@ export default function AboutPage() {
                 <div className={aboutStyles.heroCopy}>
                   <p className={aboutStyles.kicker}>About</p>
                   <h1 id="about-hero-heading" className={aboutStyles.heroHeading}>
-                    Hey there! I&apos;m T.D.
+                    Tarus D. Stills
                   </h1>
                   <p className={aboutStyles.heroByline}>{IDENTITY_BYLINE}</p>
                   <div className={aboutStyles.heroBody}>
-                    <p>{IDENTITY_SUPPORTING_COPY}</p>
                     <p>
-                      I&apos;m a filmmaker, author, and founder who loves building stories,
-                      worlds, and experiences that help people see possibility in themselves.
+                      I&apos;m a multidisciplinary product design leader working at the
+                      intersection of design, technology, and human experience.
                     </p>
                     <p>
-                      Right now, much of my creative energy is focused on building Caiden&apos;s
-                      Courage — a story-driven world designed to help kids who think differently
-                      build confidence, imagination, and courage through books, media,
-                      technology, and learning experiences.
+                      My work spans entertainment, sports, education, and emerging
+                      technology, with a focus on building digital products, scaling design
+                      systems, and leading cross-functional teams from concept to launch.
                     </p>
                     <p>
-                      I&apos;m also interested in what happens when a story becomes more than a
-                      story — when it can become a book, an animated world, a classroom
-                      experience, a game, a community, or something a kid carries with them long
-                      after they&apos;ve finished reading.
+                      I&apos;m passionate about creating meaningful experiences that bring
+                      together thoughtful design, technical innovation, and measurable
+                      business impact.
+                    </p>
+                    <p>
+                      Tarus D. Stills is the author and illustrator of Caiden&apos;s Courage.
                     </p>
                     <p className={aboutStyles.heroMission}>
                       My mission is to help kids see the way their minds work as something worth
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 <div className={aboutStyles.heroMask}>
                   <img
                     src="/images/Heros/mephoto_headshot%201_portfolio.webp"
-                    alt="T.D. Stills"
+                    alt="Tarus D. Stills"
                     fetchPriority="high"
                     decoding="async"
                   />
@@ -148,8 +148,9 @@ export default function AboutPage() {
               Current Focus
             </h2>
             <p className={aboutStyles.prose}>
-              Today, Tarus is building Caiden&apos;s Courage — an original children&apos;s
-              story world spanning publishing, interactive learning, games, and media.
+              Today, Tarus D. Stills — author and illustrator of Caiden&apos;s
+              Courage — is building the product, interactive learning platform, and
+              design system around that story.
             </p>
           </div>
         </section>

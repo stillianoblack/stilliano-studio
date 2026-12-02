@@ -12,11 +12,11 @@ import styles from "./work-showcase.module.css";
 import homeStyles from "./home-editorial.module.css";
 
 const homeCategories: Record<string, string> = {
-  hbcugo: "Head of Product",
-  "local-now": "Product Manager",
-  "caidens-courage": "Founder",
-  montagecms: "Head of Product, Design, and Content",
-  "amira-learning": "Interactive Product Manager",
+  hbcugo: "Head of Product & Design",
+  "local-now": "Product Design Lead",
+  "caidens-courage": "Director, Creative Technology",
+  montagecms: "Head of Product & Design",
+  "amira-learning": "Interactive Creative Director",
 };
 
 function isExternalHref(href: string) {

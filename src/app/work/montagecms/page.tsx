@@ -19,7 +19,7 @@ import { ExecutiveSummary } from "@/app/ExecutiveSummary";
 export const metadata: Metadata = buildPageMetadata({
   title: "Montage",
   description:
-    "A zero-to-one case study exploring the product strategy, creative direction, systems design, and streaming experiences behind Montage — founded by T.D. Stills.",
+    "A zero-to-one case study exploring the product strategy, systems design, and streaming experiences behind Montage — founded by Tarus D. Stills.",
   path: "/work/montagecms",
 });
 

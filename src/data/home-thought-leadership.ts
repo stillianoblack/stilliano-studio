@@ -40,17 +40,17 @@ export const homeMediaTechImage = {
 /** Caiden's Courage — one hero + supporting visuals */
 export const homeCaidenImages = {
   hero: {
-    src: "/images/Heros/caidencourage_bookstance.webp",
-    alt: "Caiden's Courage book",
+    src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp",
+    alt: "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
   },
   support: [
     {
-      src: "/images/Selected%20Works/caidencourage/images/PhotoCollageMockup.webp",
-      alt: "Caiden's Courage book and world imagery",
+      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp",
+      alt: "B-4 interactive learning experience for students, educators, and families.",
     },
     {
-      src: "/images/Heros/Caidencourage_Hero.webp",
-      alt: "Caiden's Courage original children's story world",
+      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/DifferentMinds_Campaign%20copy.webp",
+      alt: "Different Minds campaign artwork for Caiden's Courage.",
     },
   ],
 } as const;
@@ -63,19 +63,19 @@ export const homeMontageImage = {
 
 export const homeMontageProof: HomeProofPoint[] = [
   {
-    id: "revenue",
-    value: "$500K",
-    label: "First-year revenue commitments",
-  },
-  {
-    id: "mcp",
-    value: "MCP",
-    label: "AI-native intelligence layer",
-  },
-  {
     id: "zero-one",
-    value: "0 → 1",
-    label: "Built from concept to working platform",
+    value: "0→1",
+    label: "Product development",
+  },
+  {
+    id: "ott",
+    value: "OTT",
+    label: "Streaming experiences",
+  },
+  {
+    id: "ai",
+    value: "AI",
+    label: "Intelligent workflows",
   },
 ];
 
@@ -174,5 +174,5 @@ export const homeConnectAreas = [
 export const homeSocialLinks: HomeSocialLink[] = [
   { label: "LinkedIn", href: "#" },
   { label: "Instagram", href: "#" },
-  { label: "Email", href: "mailto:stills@montage.tv" },
+  { label: "Email", href: "mailto:tarusstills06@gmail.com" },
 ];

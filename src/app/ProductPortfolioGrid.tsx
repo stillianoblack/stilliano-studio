@@ -13,20 +13,45 @@ import homeStyles from "./home-editorial.module.css";
 
 /** Product portfolio order — visual grids only (role + title + media). */
 export const productPortfolioSlugs = [
-  "hbcugo",
-  "local-now",
-  "montagecms",
   "genius-sports",
+  "hbcugo",
+  "caidens-courage",
+  "local-now",
   "amira-learning",
+  "montagecms",
 ] as const;
 
 const productCategories: Record<string, string> = {
-  hbcugo: "Head of Product",
-  "local-now": "Product Manager",
-  montagecms: "Head of Product, Design, and Content",
-  "genius-sports": "Principal Product",
-  "amira-learning": "Interactive Product Manager",
+  "genius-sports": "Principal Product Designer",
+  hbcugo: "Head of Product & Design",
+  "caidens-courage": "Director, Creative Technology",
+  "local-now": "Product Design Lead",
+  "amira-learning": "Interactive Creative Director",
+  montagecms: "Head of Product & Design",
 };
+
+/** Portfolio listing only. The shared case-study media stays unchanged. */
+const caidenPortfolioMedia: ProjectMediaItem[] = [
+  {
+    label: "Caiden's Courage brand composition",
+    image:
+      "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp",
+    wide: true,
+    objectFit: "contain",
+  },
+  {
+    label: "B-4 in the student learning experience",
+    image:
+      "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp",
+    objectFit: "contain",
+  },
+  {
+    label: "B-4 in the product interface",
+    image:
+      "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action_1.webp",
+    objectFit: "contain",
+  },
+];
 
 function isExternalHref(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");
@@ -136,7 +161,15 @@ function VisualProjectBlock({ project }: { project: FeaturedWorkProject }) {
     <article className={homeStyles.visualProject}>
       <div className={homeStyles.visualProjectHead}>
         <p className={homeStyles.workCategory}>{category}</p>
-        <h2 className={homeStyles.visualProjectTitle}>{project.campaignTitle}</h2>
+        {project.slug === "caidens-courage" && project.href ? (
+          <h2 className={homeStyles.visualProjectTitle}>
+            <Link href={project.href} className={homeStyles.visualProjectTitleLink}>
+              {project.campaignTitle}
+            </Link>
+          </h2>
+        ) : (
+          <h2 className={homeStyles.visualProjectTitle}>{project.campaignTitle}</h2>
+        )}
         {project.href ? (
           isExternalHref(project.href) ? (
             <a
@@ -155,7 +188,12 @@ function VisualProjectBlock({ project }: { project: FeaturedWorkProject }) {
         ) : null}
       </div>
 
-      <div className={styles.projectMediaGrid} data-project={project.slug}>
+      <div
+        className={`${styles.projectMediaGrid}${
+          project.slug === "caidens-courage" ? ` ${styles.portfolioNativeGrid}` : ""
+        }`}
+        data-project={project.slug}
+      >
         {project.media.map((item) => (
           <ProjectMediaCard
             key={`${project.slug}-${item.label}`}
@@ -180,7 +218,12 @@ export function ProductPortfolioGrid() {
 
   const projects = productPortfolioSlugs
     .map((slug) => projectIndex.get(slug))
-    .filter((project): project is FeaturedWorkProject => project != null);
+    .filter((project): project is FeaturedWorkProject => project != null)
+    .map((project) =>
+      project.slug === "caidens-courage"
+        ? { ...project, media: caidenPortfolioMedia }
+        : project,
+    );
 
   return (
     <div className={`${styles.workSection} ${styles.workSectionLight} ${homeStyles.visualWork}`}>

@@ -5,7 +5,7 @@ import styles from "./not-work.module.css";
 export const metadata: Metadata = buildPageMetadata({
   title: "Original Worlds",
   description:
-    "Selected illustrations from the Caiden's Courage universe and personal creative work by T.D. Stills.",
+    "Selected illustrations from the Caiden's Courage universe and personal creative work by Tarus D. Stills.",
   path: "/not-work",
 });
 

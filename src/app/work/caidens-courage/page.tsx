@@ -3,17 +3,17 @@ import Link from "next/link";
 import { buildPageMetadata } from "@/data/site-seo";
 import { CaseCinematicVideo } from "../../CaseCinematicVideo";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
+import { B4Guide } from "./B4Guide";
+import visual from "./b4-guide.module.css";
 import styles from "../../page.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Caiden's Courage",
   description:
-    "A story-driven franchise ecosystem and emotional confidence platform by T.D. Stills — combining SEL, interactive storytelling, audience engagement, and scalable IP strategy.",
+    "A story-driven product and interactive learning platform by author and illustrator Tarus D. Stills.",
   path: "/work/caidens-courage",
 });
 
-const HERO_IMAGE = "/images/Heros/Caidencourage_Hero.webp";
-const HERO_IMAGE_MOBILE = "/images/Heros/Caiden_Hero_Mobile.webp";
 const OVERVIEW_IMAGE =
   "/images/Selected%20Works/caidencourage/portfolio-mobile-focus-flame-lab-caiden%20copy.webp";
 const OPPORTUNITY_IMAGE =
@@ -126,14 +126,6 @@ const MERCH_MOCKUP =
   "/images/Selected%20Works/caidencourage/images/mockup_caidencourage.webp";
 const COMMUNITY_STRATEGY_IMAGE =
   "/images/Selected%20Works/caidencourage/images/Communitystrategy.webp";
-
-const heroTags = [
-  "Audience Engagement",
-  "Interactive Media & Games",
-  "SEL Platform",
-  "Story IP",
-  "Franchise Ecosystem",
-];
 
 const transformationLoopCards = [
   {
@@ -570,39 +562,133 @@ export default function CaidensCourageCaseStudyPage() {
           </Link>
         </div>
 
-        {/* 1 — Hero */}
-        <section className="case-hero" aria-label="Caiden's Courage franchise ecosystem">
-          <picture className="case-hero-media">
-            <source media="(max-width: 768px)" srcSet={HERO_IMAGE_MOBILE} />
-            <img
-              src={HERO_IMAGE}
-              alt="Caiden's Courage hero"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div className="case-hero-overlay case-caiden-hero-overlay" aria-hidden />
-          <div className="case-hero-pattern" aria-hidden />
-          <div className={`${styles.inner} case-hero-content`}>
-            <p className="case-eyebrow case-hero-eyebrow">CAIDEN&apos;S COURAGE</p>
-            <h1 className="case-title case-hero-title display-heading display-heading-xl">
+        <section className="case-section section-spacing" aria-labelledby="caiden-title">
+          <div className={styles.inner}>
+            <p className="case-eyebrow">Caiden&apos;s Courage</p>
+            <h1 id="caiden-title" className="case-title display-heading display-heading-xl">
               Caiden&apos;s Courage
             </h1>
-            <ul className="case-tags case-caiden-hero-tags" aria-label="Project categories">
-              {heroTags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-            <div className="case-caiden-hero-actions">
-              <a
-                href="https://caidenvale.com"
-                className="case-caiden-cta-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Explore Live Experience
-              </a>
+            <p className="platform-systems-label">Director, Creative Technology</p>
+            <p className="case-body">
+              Product Design · Interactive Learning · Design Systems · Creative Technology
+            </p>
+            <div className="case-body case-section-prose">
+              <p>
+                Caiden&apos;s Courage is a story-driven learning ecosystem that brings
+                together original storytelling, interactive experiences, and technology to
+                help children develop confidence, focus, and emotional awareness.
+              </p>
+              <p>
+                Beginning with a graphic novel and companion workbook, the experience
+                extends into a digital learning platform designed for students, educators,
+                and families.
+              </p>
             </div>
+            <img
+              className={visual.nativeImage}
+              src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp"
+              alt="Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences."
+              width={1728}
+              height={1117}
+            />
+          </div>
+        </section>
+
+        <section className="case-section section-spacing" aria-labelledby="story-system-heading">
+          <div className={styles.inner}>
+            <h2 id="story-system-heading" className="display-heading display-heading-md">
+              From Story to System.
+            </h2>
+            <div className="case-body case-section-prose">
+              <p>
+                An original story became the foundation for a connected learning
+                experience, with characters, environments, and visual systems designed to
+                support meaningful participation.
+              </p>
+            </div>
+            <div className={visual.sketchGrid}>
+              <img
+                src="/images/Behind%20The%20Scenes/caiden_concept_Thumbnail.webp"
+                alt="Original concept study for Caiden's Courage."
+              />
+              <img
+                src="/images/Behind%20The%20Scenes/caiden_character_thumbnail.webp"
+                alt="Original character development study for Caiden."
+              />
+              <img
+                src="/images/Behind%20The%20Scenes/worldbuilding_thumbnail_caiden.webp"
+                alt="Original world-building study for Caiden's Courage."
+              />
+            </div>
+            <p className={visual.note}>
+              Original development studies. Later character sheets and interface images
+              are retrospective design visualizations, not photographs of manufactured
+              products.
+            </p>
+          </div>
+        </section>
+
+        <section className="case-section section-spacing" aria-labelledby="b4-system-heading">
+          <div className={styles.inner}>
+            <h2 id="b4-system-heading" className="display-heading display-heading-md">
+              One Character. Three Perspectives.
+            </h2>
+            <div className="case-body case-section-prose">
+              <p>
+                B-4 is a functional character system, not a mascot. One recognizable
+                character connects three audiences through color, role, and behavior.
+              </p>
+              <p>Students. Educators and facilitators. Parents and guardians.</p>
+            </div>
+            <img
+              className={visual.nativeImage}
+              src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B-4herosheet%20copy.webp"
+              alt="B-4 character sheet with Caiden, development sketches, idle units, and transformed guides for students, facilitators, and parents."
+              width={1728}
+              height={1815}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+
+        <section className="case-section section-spacing" aria-labelledby="b4-action-heading">
+          <div className={styles.inner}>
+            <h2 id="b4-action-heading" className="display-heading display-heading-md">
+              B-4 in Action.
+            </h2>
+            <div className="case-body case-section-prose">
+              <p>
+                The character system is integrated into the product interfaces students,
+                educators, and families use.
+              </p>
+            </div>
+            <div className={visual.stack}>
+              <img
+                className={visual.nativeImage}
+                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp"
+                alt="Facilitator view of the B-4 guide, with camp progress, mission launch, and explorer status."
+                width={1728}
+                height={1117}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                className={visual.nativeImage}
+                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action_1.webp"
+                alt="Facilitator view of the explorer roster, student session launcher, and program insights."
+                width={1728}
+                height={1117}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="case-section section-spacing" aria-label="Interactive B-4 guide">
+          <div className={styles.inner}>
+            <B4Guide />
           </div>
         </section>
 
@@ -1617,9 +1703,14 @@ export default function CaidensCourageCaseStudyPage() {
               Explore the connected story, product, and interactive experiences behind the
               system.
             </p>
+            <p className={visual.crossLink}>
+              <a href="https://tdstills.com/projects/caidens-courage">
+                Explore the creative direction and brand experience →
+              </a>
+            </p>
             <div className="case-caiden-cta-actions">
               <a
-                href="https://caidenvale.com"
+                href="https://caidenscourage.com/"
                 className="case-caiden-cta-primary"
                 target="_blank"
                 rel="noopener noreferrer"

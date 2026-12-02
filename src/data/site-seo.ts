@@ -3,36 +3,29 @@ import type { Metadata } from "next";
 /** Canonical personal site */
 export const SITE_URL = "https://tarusstills.com";
 
-/** Site branding / short-form creative name */
-export const SITE_NAME = "T.D. Stills";
+/** Professional name used in titles, navigation metadata, and schema */
+export const SITE_NAME = "Tarus D. Stills";
 
 /** Full legal / professional name for Person schema and long-form bio */
 export const PERSON_NAME = "Tarus D. Stills";
 
 export const PERSON_ALTERNATE_NAMES = ["T.D. Stills", "TD Stills"] as const;
 
-export const PERSON_JOB_TITLES = [
-  "Filmmaker",
-  "Author",
-  "Speaker",
-  "Creator",
-  "Founder",
-] as const;
+export const PERSON_JOB_TITLES = ["Product Design Leader"] as const;
 
 export const PERSON_DESCRIPTION =
-  "Filmmaker, author, speaker, creator, and founder of Caiden's Courage and Montage.";
+  "Product design leader, and the author and illustrator of Caiden's Courage.";
 
 export const HOME_META_DESCRIPTION =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+  "Tarus D. Stills is a product design leader working at the intersection of design, technology, and human experience.";
 
 /** Shorter variant when space is constrained */
-export const HOME_META_DESCRIPTION_SHORT =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+export const HOME_META_DESCRIPTION_SHORT = HOME_META_DESCRIPTION;
 
-export const IDENTITY_BYLINE = "Filmmaker • Author • Speaker • Creator • Founder";
+export const IDENTITY_BYLINE = "Product Design Leader";
 
 export const IDENTITY_SUPPORTING_COPY =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+  "Working at the intersection of design, technology, and human experience.";
 
 export const SOCIAL_SHARE_IMAGE = "/images/Heros/socialsharing_stilliano.jpg";
 
@@ -47,9 +40,10 @@ export const FOUNDED_ORGANIZATIONS = [
   {
     id: "caidens-courage",
     name: "Caiden's Courage",
-    /** Real project URL already used on the site */
-    url: "https://caidenvale.com",
-    description: "Original children's story world and emotional confidence platform.",
+    /** Current public brand site */
+    url: "https://caidenscourage.com/",
+    description:
+      "Original children's story by author and illustrator Tarus D. Stills, developed through product design, interactive learning, and platform development.",
   },
   {
     id: "montage",
@@ -93,7 +87,7 @@ type BuildPageMetadataInput = {
   absoluteTitle?: boolean;
 };
 
-/** Consistent page metadata + OG/Twitter following T.D. Stills | Page Title */
+/** Consistent page metadata + OG/Twitter following Tarus D. Stills | Page Title */
 export function buildPageMetadata({
   title,
   description,
@@ -115,6 +109,15 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
+      images: [
+        {
+          url: SOCIAL_SHARE_IMAGE,
+          width: 1200,
+          height: 675,
+          type: "image/jpeg",
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

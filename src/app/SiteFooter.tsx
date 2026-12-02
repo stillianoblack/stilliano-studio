@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 export function SiteFooter() {
   return (
     <footer className={styles.siteFooter}>
-      <Link href="/" className={styles.footerLogo} aria-label="T.D. Stills home">
+      <Link href="/" className={styles.footerLogo} aria-label="Tarus D. Stills home">
         <img
           src="/images/SVGS/TDLogo.svg"
           alt=""
@@ -14,9 +14,11 @@ export function SiteFooter() {
         />
       </Link>
       <span className={styles.footerCopyright}>
-        © {new Date().getFullYear()} T.D. Stills
+        © {new Date().getFullYear()} Tarus D. Stills
       </span>
-      <span className={styles.footerTagline}>Filmmaker · Author · Tech Founder</span>
+      <a className={styles.footerPortfolio} href="https://tdstills.com">
+        Creative Portfolio
+      </a>
     </footer>
   );
 }

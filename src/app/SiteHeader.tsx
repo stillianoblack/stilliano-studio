@@ -67,7 +67,7 @@ export function SiteHeader() {
       <div className={styles.siteHeaderShell}>
         <div className={styles.siteHeaderBar}>
           <div className={styles.headerRow}>
-            <Link href="/" className={styles.logo} aria-label="T.D. Stills home">
+            <Link href="/" className={styles.logo} aria-label="Tarus D. Stills home">
               <img
                 src="/images/SVGS/TDLogo.svg"
                 alt=""
@@ -79,7 +79,7 @@ export function SiteHeader() {
                 |
               </span>
               <span className={styles.logoWordmark}>
-                <span className={styles.logoPrimary}>T.D. STILLS</span>
+                <span className={styles.logoPrimary}>Tarus D. Stills</span>
               </span>
             </Link>
 

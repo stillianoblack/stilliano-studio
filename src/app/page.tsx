@@ -14,7 +14,6 @@ import {
 import {
   HOME_META_DESCRIPTION,
   IDENTITY_BYLINE,
-  IDENTITY_SUPPORTING_COPY,
   buildPageMetadata,
   pageTitle,
 } from "@/data/site-seo";
@@ -22,7 +21,7 @@ import styles from "./page.module.css";
 import homeStyles from "./home-editorial.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: pageTitle("Filmmaker, Author & Creator"),
+  title: pageTitle("Product Design & Technology"),
   description: HOME_META_DESCRIPTION,
   path: "/",
   absoluteTitle: true,
@@ -42,10 +41,9 @@ export default function Home() {
           <div className={`${styles.inner} ${homeStyles.heroContent}`}>
             <div className={homeStyles.heroInner}>
               <h1 className={homeStyles.heroStatement} id="home-hero-heading">
-                <span aria-hidden>👋🏾 </span>Hello, I&apos;m T. D. Stills.
+                <span aria-hidden>👋🏾 </span>Hello, I&apos;m Tarus D. Stills.
               </h1>
               <p className={homeStyles.heroRoles}>{IDENTITY_BYLINE}</p>
-              <p className={homeStyles.heroIdentity}>{IDENTITY_SUPPORTING_COPY}</p>
               <p className={homeStyles.heroLead}>
                 Explore what I&apos;m building across media, technology, and original IP
               </p>
@@ -58,7 +56,7 @@ export default function Home() {
             <div className={homeStyles.heroPortrait}>
               <img
                 src="/images/Heros/mephoto_headshot%201_portfolio.webp"
-                alt="T. D. Stills"
+                alt="Tarus D. Stills"
                 fetchPriority="high"
                 decoding="async"
               />
@@ -80,18 +78,18 @@ export default function Home() {
               </h2>
               <div className={homeStyles.introProse}>
                 <p>
-                  I&apos;ve always cared about great stories — and how those stories evolve
-                  across platforms, formats, and audiences. For more than 15 years, I&apos;ve
-                  worked at the intersection of storytelling, digital products, and audience
-                  experience across streaming, sports, entertainment, education, and emerging
-                  technology.
+                  I&apos;m a multidisciplinary product design leader working at the
+                  intersection of design, technology, and human experience.
                 </p>
                 <p>
-                  Today, I&apos;m especially interested in how neurodivergent kids and young
-                  adults are navigating the changing landscape of media, technology, and
-                  education — how they discover and understand content, how creators are
-                  building for them, and how stories can move across platforms in ways that
-                  are more engaging, accessible, and meaningful.
+                  My work spans entertainment, sports, education, and emerging
+                  technology, with a focus on building digital products, scaling design
+                  systems, and leading cross-functional teams from concept to launch.
+                </p>
+                <p>
+                  I&apos;m passionate about creating meaningful experiences that bring
+                  together thoughtful design, technical innovation, and measurable
+                  business impact.
                 </p>
               </div>
               <Link href="/about" className={homeStyles.textCta}>
@@ -110,18 +108,22 @@ export default function Home() {
           <div className={`${styles.inner} ${homeStyles.splitSection}`}>
             <div className={homeStyles.splitCopy}>
               <p className={homeStyles.sectionEyebrow}>
-                Author + Illustration + Original IP
+                Product Design · Interactive Learning · Original IP
               </p>
               <h2 id="caiden-heading" className={homeStyles.tlHeadingWide}>
-                I&apos;m an author, illustrator and world builder.
+                Building an interactive world for different minds.
               </h2>
               <div className={homeStyles.tlProse}>
                 <p>
-                  I created Caiden&apos;s Courage, an original children&apos;s universe
-                  spanning graphic novels, interactive learning, games, technology, and
-                  education.
+                  Caiden&apos;s Courage brings storytelling, interactive learning, and
+                  technology together to help children develop confidence, focus, and
+                  emotional awareness.
                 </p>
-                <p>It started with a story. I&apos;m building the world around it.</p>
+                <p>
+                  From an original graphic novel and companion workbook to a digital
+                  learning platform, I designed an interconnected experience for students,
+                  educators, and families.
+                </p>
               </div>
               <Link href="/work/caidens-courage" className={homeStyles.textCta}>
                 Explore Caiden&apos;s Courage →
@@ -160,20 +162,21 @@ export default function Home() {
         >
           <div className={`${styles.inner} ${homeStyles.splitSection}`}>
             <div className={homeStyles.splitCopy}>
-              <p className={homeStyles.sectionEyebrow}>Media Technology + AI</p>
+              <p className={homeStyles.sectionEyebrow}>
+                Product Design · Streaming · Media Technology
+              </p>
               <h2 id="montage-heading" className={homeStyles.tlHeadingWide}>
-                I&apos;m the founder of Montage.
+                Building the next generation of media platforms.
               </h2>
               <div className={homeStyles.tlProse}>
                 <p>
-                  I started Montage because I believe creators need more than another
-                  place to upload content. They need infrastructure to manage, program,
-                  distribute, understand, and grow their media.
+                  At Montage, I led product and design across a media platform connecting
+                  content management, streaming, distribution, and creative workflows.
                 </p>
                 <p>
-                  Today, Montage is evolving into an AI-native media operating system
-                  connecting content, streaming, distribution, analytics, and creator
-                  workflows.
+                  From concept to execution, my work brought together product strategy,
+                  experience design, and technology to simplify how creators and organizations
+                  manage their media.
                 </p>
               </div>
               <ul className={homeStyles.proofGrid}>
@@ -278,7 +281,7 @@ export default function Home() {
               </p>
               <a
                 className={homeStyles.heroCta}
-                href="mailto:stills@montage.tv?subject=Speaking%20Inquiry"
+                href="mailto:tarusstills06@gmail.com?subject=Speaking%20Inquiry"
               >
                 Invite Tarus to Speak
               </a>
@@ -342,7 +345,7 @@ export default function Home() {
                 <li key={area}>{area}</li>
               ))}
             </ul>
-            <a className={homeStyles.heroCta} href="mailto:stills@montage.tv">
+            <a className={homeStyles.heroCta} href="mailto:tarusstills06@gmail.com">
               Get in Touch
             </a>
             <ul className={homeStyles.socialLinks}>

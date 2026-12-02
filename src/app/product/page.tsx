@@ -7,7 +7,7 @@ import homeStyles from "../home-editorial.module.css";
 export const metadata: Metadata = buildPageMetadata({
   title: "Selected Work",
   description:
-    "Selected product and platform work from T.D. Stills across streaming, CTV, sports, education, and entertainment.",
+    "Selected product and platform work from Tarus D. Stills across streaming, CTV, sports, education, and entertainment.",
   path: "/product",
 });
 

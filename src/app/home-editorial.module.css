@@ -401,15 +401,12 @@
   border-radius: var(--radius);
   overflow: hidden;
   background: #f0f0ed;
-  min-height: clamp(22rem, 42vw, 32rem);
 }
 
 .caidenHeroMedia img {
   display: block;
   width: 100%;
-  height: clamp(22rem, 42vw, 32rem);
-  object-fit: cover;
-  object-position: center center;
+  height: auto;
   border-radius: var(--radius);
 }
 
@@ -428,8 +425,7 @@
 .caidenSupportMedia img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   border-radius: var(--radius);
 }
 
@@ -905,6 +901,15 @@
   letter-spacing: -0.035em;
   line-height: 1.08;
   color: var(--text);
+}
+
+.visualProjectTitleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.visualProjectTitleLink:hover {
+  color: inherit;
 }
 
 .workCta {
