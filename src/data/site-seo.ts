@@ -11,18 +11,18 @@ export const PERSON_NAME = "Tarus D. Stills";
 
 export const PERSON_ALTERNATE_NAMES = ["T.D. Stills", "TD Stills"] as const;
 
-export const PERSON_JOB_TITLES = ["Product Design Leader"] as const;
+export const PERSON_JOB_TITLES = ["Product & Design Leader"] as const;
 
 export const PERSON_DESCRIPTION =
-  "Product design leader, and the author and illustrator of Caiden's Courage.";
+  "Product and design leader, and the author and illustrator of Caiden's Courage.";
 
 export const HOME_META_DESCRIPTION =
-  "Tarus D. Stills is a product design leader working at the intersection of design, technology, and human experience.";
+  "Tarus D. Stills is a product and design leader working at the intersection of design, technology, and human experience.";
 
 /** Shorter variant when space is constrained */
 export const HOME_META_DESCRIPTION_SHORT = HOME_META_DESCRIPTION;
 
-export const IDENTITY_BYLINE = "Product Design Leader";
+export const IDENTITY_BYLINE = "Product & Design Leader";
 
 export const IDENTITY_SUPPORTING_COPY =
   "Working at the intersection of design, technology, and human experience.";
@@ -85,6 +85,7 @@ type BuildPageMetadataInput = {
   path: string;
   /** When true, title is used as-is (already includes site name). */
   absoluteTitle?: boolean;
+  robots?: { index: boolean; follow: boolean };
 };
 
 /** Consistent page metadata + OG/Twitter following Tarus D. Stills | Page Title */
@@ -93,6 +94,7 @@ export function buildPageMetadata({
   description,
   path,
   absoluteTitle = false,
+  robots,
 }: BuildPageMetadataInput): Metadata {
   const fullTitle = absoluteTitle ? title : pageTitle(title);
   const url = absoluteUrl(path);
@@ -125,6 +127,7 @@ export function buildPageMetadata({
       description,
       images: [SOCIAL_SHARE_IMAGE],
     },
+    ...(robots ? { robots } : {}),
   };
 }
 

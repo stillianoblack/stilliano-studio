@@ -7602,6 +7602,18 @@ a.work-card {
 }
 
 /* Genius Sports case study */
+.case-giq-film {
+  margin: 0 0 clamp(2.25rem, 5.5vw, 3.5rem);
+}
+
+.case-giq-film img,
+.case-giq-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #111;
+}
+
 .case-page--genius-sports .case-hero-media img {
   object-fit: cover;
 }

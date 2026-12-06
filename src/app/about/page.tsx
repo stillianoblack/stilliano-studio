@@ -52,8 +52,8 @@ export default function AboutPage() {
                   <p className={aboutStyles.heroByline}>{IDENTITY_BYLINE}</p>
                   <div className={aboutStyles.heroBody}>
                     <p>
-                      I&apos;m a multidisciplinary product design leader working at the
-                      intersection of design, technology, and human experience.
+                      I&apos;m a product and design leader working at the intersection of
+                      product, design, and technology.
                     </p>
                     <p>
                       My work spans entertainment, sports, education, and emerging

@@ -16,6 +16,7 @@ import {
   geniusSportsVideos,
   geniusSportsWidgetFocus,
 } from "@/data/genius-sports-case-study";
+import { CaseStudyInlineVideo } from "@/app/CaseStudyInlineVideo";
 import { CaseStudyScrollVideo } from "@/app/CaseStudyScrollVideo";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
 
@@ -64,6 +65,11 @@ export default function GeniusSportsCaseStudyPage() {
           aria-labelledby="genius-overview-heading"
         >
           <div className={styles.inner}>
+            <CaseStudyInlineVideo
+              src={geniusSportsVideos.machineLearning}
+              poster={geniusSportsImages.machineLearningPoster}
+              label="Genius Sports machine learning visualization over a live basketball broadcast"
+            />
             <h2
               id="genius-overview-heading"
               className="display-heading display-heading-xl case-overview-heading"

@@ -243,16 +243,33 @@
   gap: 1.25rem;
 }
 
+.deviceStack {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+
+.deviceStack img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .sketchGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 2.75rem;
 }
 
 .sketchGrid img {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+  background: #fff;
 }
 
 .note {

@@ -21,7 +21,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
+  align-items: start;
 }
 
 .heroInner {
@@ -43,15 +43,83 @@
 }
 
 .heroStatement {
-  margin: 0 0 1.15rem;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
   max-width: none;
   font-family: var(--font-instrument-serif), "Times New Roman", serif;
-  font-size: clamp(1.65rem, 4.05vw, 3.2rem);
+  font-size: clamp(2.35rem, 5.4vw, 4.6rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   color: var(--text);
+}
+
+.heroStatement span {
+  display: block;
   white-space: nowrap;
+}
+
+.heroLocation {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.48);
+}
+
+.heroIntro {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 38rem;
+  margin-bottom: 1.6rem;
+}
+
+.heroIntro p {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(20, 20, 19, 0.78);
+}
+
+.experienceBand {
+  padding: 0 0 clamp(4rem, 8vw, 5.5rem);
+}
+
+.experienceHeading {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-instrument-serif), "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.experienceRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1.35rem 0 1.75rem;
+  padding: 1.25rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(20, 20, 19, 0.12);
+}
+
+.experienceOrg {
+  margin: 0;
+  font-family: var(--font-instrument-serif), "Times New Roman", serif;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.experienceRole {
+  margin: 0.4rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .heroRoles {
@@ -943,6 +1011,182 @@
   min-width: 0;
 }
 
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.foxHome {
+  padding: 0 0 clamp(3rem, 7vw, 5rem);
+}
+
+.foxCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.foxLock {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.05em;
+}
+
+.foxCardMedia {
+  position: relative;
+  width: 100%;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  background: #111;
+  aspect-ratio: 16 / 9;
+}
+
+.foxCardMedia img,
+.foxCardMedia video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.foxCardMedia video {
+  position: absolute;
+  inset: 0;
+}
+
+.foxStudy {
+  padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(4rem, 8vw, 6rem);
+}
+
+.foxTitle {
+  margin: 0.35rem 0 0;
+  max-width: none;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.foxRole {
+  margin: 0.85rem 0 0;
+  color: rgba(20, 20, 19, 0.62);
+  font-size: 1.05rem;
+}
+
+.foxHero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2.75rem;
+}
+
+.foxAccess {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-top: 4.75rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.foxAccess h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.foxAccess p {
+  margin: 0;
+  color: rgba(20, 20, 19, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.foxAccessLock {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: rgba(20, 20, 19, 0.55);
+}
+
+.foxAccessForm {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  width: min(100%, 22rem);
+  margin-top: 0.4rem;
+}
+
+.foxAccessForm label {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  color: rgba(20, 20, 19, 0.5);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foxAccessForm input {
+  min-height: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(22, 21, 19, 0.18);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.foxAccessForm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(22, 21, 19, 0.18);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(20, 20, 19, 0.72);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.foxAccessForm button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.foxRequest {
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-underline-offset: 0.22em;
+}
+
 .filmCard img {
   width: 100%;
   aspect-ratio: 16 / 10;
@@ -978,6 +1222,10 @@
   .splitSection,
   .heroContent {
     grid-template-columns: 1fr;
+  }
+
+  .experienceRow {
+    grid-template-columns: 1fr 1fr;
   }
 
   .heroPortrait {
@@ -1016,6 +1264,11 @@
     max-width: 100%;
   }
 
+  .heroStatement span,
+  .foxTitle {
+    white-space: normal;
+  }
+
   .heroRoles {
     max-width: 100%;
   }
@@ -1034,7 +1287,8 @@
   .metricGrid,
   .careerGrid,
   .proofGrid,
-  .filmGrid {
+  .filmGrid,
+  .experienceRow {
     grid-template-columns: 1fr;
   }
 }

@@ -8,6 +8,7 @@ import {
   type ProjectMediaItem,
 } from "@/data/selected-work";
 import { homeOnlyWorkProjects } from "@/data/home-selected-work";
+import { FoxOneCard } from "./FoxOneCard";
 import styles from "./work-showcase.module.css";
 import homeStyles from "./home-editorial.module.css";
 
@@ -219,11 +220,29 @@ export function ProductPortfolioGrid() {
   const projects = productPortfolioSlugs
     .map((slug) => projectIndex.get(slug))
     .filter((project): project is FeaturedWorkProject => project != null)
-    .map((project) =>
-      project.slug === "caidens-courage"
-        ? { ...project, media: caidenPortfolioMedia }
-        : project,
-    );
+    .map((project) => {
+      if (project.slug === "caidens-courage") {
+        return { ...project, media: caidenPortfolioMedia };
+      }
+      if (project.slug === "genius-sports") {
+        const [primary, ...rest] = project.media;
+        if (!primary) return project;
+        const lead: ProjectMediaItem = {
+          ...primary,
+          image: undefined,
+          video: "/videos/GIQ-Machine-Learning.webm",
+          poster:
+            "/images/Selected%20Works/GeniusSports/GIQ-Machine-Learning-poster.jpg",
+          objectFit: "cover",
+          objectPosition: "center center",
+        };
+        return {
+          ...project,
+          media: [lead, ...rest],
+        };
+      }
+      return project;
+    });
 
   return (
     <div className={`${styles.workSection} ${styles.workSectionLight} ${homeStyles.visualWork}`}>
@@ -231,7 +250,11 @@ export function ProductPortfolioGrid() {
         <div className={styles.featuredStack}>
           {projects.map((project) => (
             <VisualProjectBlock key={project.slug} project={project} />
-          ))}
+          )).flatMap((block, index) =>
+            projects[index]?.slug === "genius-sports"
+              ? [block, <FoxOneCard key="fox-one" />]
+              : [block],
+          )}
 
           <article className={homeStyles.visualProject}>
             <div className={homeStyles.visualProjectHead}>

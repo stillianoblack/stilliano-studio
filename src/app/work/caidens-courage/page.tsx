@@ -594,6 +594,38 @@ export default function CaidensCourageCaseStudyPage() {
           </div>
         </section>
 
+        <section className="case-section section-spacing" aria-labelledby="devices-heading">
+          <div className={styles.inner}>
+            <h2 id="devices-heading" className="display-heading display-heading-md">
+              Designing Courage Across Devices.
+            </h2>
+            <div className="case-body case-section-prose">
+              <p>
+                Focus Flame Academy extends the Caiden&apos;s Courage story world into a
+                responsive learning ecosystem, connecting students, educators, and families
+                through interactive adventures, character-guided learning, and meaningful
+                progression.
+              </p>
+            </div>
+            <div className={visual.deviceStack}>
+              <img
+                src="/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup.webp"
+                alt="Caiden's Courage mobile experience on a phone."
+                width={2250}
+                height={1500}
+              />
+              <img
+                src="/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup_hand.webp"
+                alt="A hand holding the Caiden's Courage mobile experience."
+                width={2250}
+                height={1500}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </section>
+
         <section className="case-section section-spacing" aria-labelledby="story-system-heading">
           <div className={styles.inner}>
             <h2 id="story-system-heading" className="display-heading display-heading-md">
@@ -602,28 +634,27 @@ export default function CaidensCourageCaseStudyPage() {
             <div className="case-body case-section-prose">
               <p>
                 An original story became the foundation for a connected learning
-                experience, with characters, environments, and visual systems designed to
-                support meaningful participation.
+                ecosystem. Early sketches, character development, and visual storytelling
+                informed the design of interactive experiences for students, educators,
+                and families.
               </p>
             </div>
             <div className={visual.sketchGrid}>
               <img
-                src="/images/Behind%20The%20Scenes/caiden_concept_Thumbnail.webp"
-                alt="Original concept study for Caiden's Courage."
+                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/caiden_sketches.webp"
+                alt="Caiden character turnaround: front, three-quarter, profile, and head studies."
+                width={1728}
+                height={1117}
               />
               <img
-                src="/images/Behind%20The%20Scenes/caiden_character_thumbnail.webp"
-                alt="Original character development study for Caiden."
-              />
-              <img
-                src="/images/Behind%20The%20Scenes/worldbuilding_thumbnail_caiden.webp"
-                alt="Original world-building study for Caiden's Courage."
+                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/caiden_sketches_1.webp"
+                alt="Storyboard page of Caiden with B-4, including close-ups of his face and the back of his head."
+                width={2732}
+                height={2048}
               />
             </div>
             <p className={visual.note}>
-              Original development studies. Later character sheets and interface images
-              are retrospective design visualizations, not photographs of manufactured
-              products.
+              Original storyboards, character studies, and visual development.
             </p>
           </div>
         </section>

@@ -53,6 +53,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/work/streaming-experience",
+        headers: [
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
         source: "/:path*",
         headers: securityHeaders,
       },
@@ -60,6 +67,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/work/fox-one",
+        destination: "/work/streaming-experience",
+        permanent: true,
+      },
       {
         source: "/work/about",
         destination: "/about",

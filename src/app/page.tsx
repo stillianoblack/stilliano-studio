@@ -13,10 +13,10 @@ import {
 } from "@/data/home-thought-leadership";
 import {
   HOME_META_DESCRIPTION,
-  IDENTITY_BYLINE,
   buildPageMetadata,
   pageTitle,
 } from "@/data/site-seo";
+import { FoxOneCard } from "./FoxOneCard";
 import styles from "./page.module.css";
 import homeStyles from "./home-editorial.module.css";
 
@@ -33,20 +33,40 @@ export default function Home() {
   );
   const visibleSocialLinks = homeSocialLinks.filter((link) => link.href !== "#");
 
+  const selectedExperience = [
+    { org: "HBCU GO", role: "Head of Product & Design" },
+    { org: "Genius Sports", role: "Principal Product Designer" },
+    { org: "Amira Learning", role: "Interactive Creative Director" },
+    { org: "Montage", role: "Head of Product & Design" },
+    { org: "Caiden’s Courage", role: "Director, Creative Technology" },
+  ] as const;
+
   return (
     <div className={`${styles.page} ${homeStyles.home}`}>
       <main>
         {/* 01 HERO — two columns: copy left, portrait right */}
         <section className={homeStyles.hero} aria-labelledby="home-hero-heading">
-          <div className={`${styles.inner} ${homeStyles.heroContent}`}>
+          <div className={styles.inner}>
+            <p className={homeStyles.heroLocation}>Based in Los Angeles, California.</p>
+            <h1 className={homeStyles.heroStatement} id="home-hero-heading">
+                <span>Product &amp; Design Leader.</span>
+              <span>Strategist.</span>
+              <span>Creative Technologist.</span>
+            </h1>
+            <div className={homeStyles.heroContent}>
             <div className={homeStyles.heroInner}>
-              <h1 className={homeStyles.heroStatement} id="home-hero-heading">
-                <span aria-hidden>👋🏾 </span>Hello, I&apos;m Tarus D. Stills.
-              </h1>
-              <p className={homeStyles.heroRoles}>{IDENTITY_BYLINE}</p>
-              <p className={homeStyles.heroLead}>
-                Explore what I&apos;m building across media, technology, and original IP
-              </p>
+              <div className={homeStyles.heroIntro}>
+                <p>
+                  With 15+ years of experience across product, design, and technology, I
+                  build and lead multidisciplinary teams to deliver meaningful digital
+                  experiences, strengthen design operations, and drive business impact.
+                </p>
+                <p>
+                  My work connects product strategy, creative innovation, emerging
+                  technology, and cross-functional collaboration to solve complex
+                  challenges and create meaningful customer experiences.
+                </p>
+              </div>
               <div className={homeStyles.heroActions}>
                 <a href="#caiden" className={homeStyles.heroCta}>
                   Explore My Work
@@ -61,41 +81,37 @@ export default function Home() {
                 decoding="async"
               />
             </div>
+            </div>
           </div>
         </section>
 
-        {/* 02 INTRO — under header */}
         <section
-          id="intro"
-          className={homeStyles.introSection}
-          aria-labelledby="intro-heading"
+          id="experience"
+          className={homeStyles.experienceBand}
+          aria-labelledby="experience-heading"
         >
           <div className={styles.inner}>
-            <div className={homeStyles.introInner}>
-              <p className={homeStyles.sectionEyebrow}>About</p>
-              <h2 id="intro-heading" className={homeStyles.introHeading}>
-                Bio
-              </h2>
-              <div className={homeStyles.introProse}>
-                <p>
-                  I&apos;m a multidisciplinary product design leader working at the
-                  intersection of design, technology, and human experience.
-                </p>
-                <p>
-                  My work spans entertainment, sports, education, and emerging
-                  technology, with a focus on building digital products, scaling design
-                  systems, and leading cross-functional teams from concept to launch.
-                </p>
-                <p>
-                  I&apos;m passionate about creating meaningful experiences that bring
-                  together thoughtful design, technical innovation, and measurable
-                  business impact.
-                </p>
-              </div>
-              <Link href="/about" className={homeStyles.textCta}>
-                A little more about me →
-              </Link>
-            </div>
+            <p className={homeStyles.sectionEyebrow}>Experience</p>
+            <h2 id="experience-heading" className={homeStyles.experienceHeading}>
+              Selected experience
+            </h2>
+            <ul className={homeStyles.experienceRow}>
+              {selectedExperience.map((item) => (
+                <li key={item.org}>
+                  <p className={homeStyles.experienceOrg}>{item.org}</p>
+                  <p className={homeStyles.experienceRole}>{item.role}</p>
+                </li>
+              ))}
+            </ul>
+            <Link href="/about" className={homeStyles.textCta}>
+              A little more about me →
+            </Link>
+          </div>
+        </section>
+
+        <section className={homeStyles.foxHome} aria-label="FOX One / FOX Sports">
+          <div className={styles.inner}>
+            <FoxOneCard />
           </div>
         </section>
 
