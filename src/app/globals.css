@@ -3833,6 +3833,7 @@ a.work-card {
   --caiden-glow: #fce96a;
   --caiden-amber: #e8d040;
   --caiden-dark: #0d0a08;
+  overflow-x: clip;
 }
 
 .case-page--caiden .case-caiden-topbar {

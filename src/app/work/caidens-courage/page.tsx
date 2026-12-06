@@ -659,6 +659,31 @@ export default function CaidensCourageCaseStudyPage() {
           </div>
         </section>
 
+        <section className="case-section section-spacing" aria-labelledby="brand-ecosystem-heading">
+          <div className={styles.inner}>
+            <h2 id="brand-ecosystem-heading" className="display-heading display-heading-md">
+              A Connected Design Ecosystem.
+            </h2>
+            <div className="case-body case-section-prose">
+              <p>
+                A unified design language connecting brand identity, character systems, and
+                digital interfaces to create a consistent experience across products,
+                platforms, and audiences.
+              </p>
+            </div>
+            <div className={visual.brandBleed}>
+              <img
+                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/Caiden_brandsystem.webp"
+                alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
+                width={2880}
+                height={1860}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </section>
+
         <section className="case-section section-spacing" aria-labelledby="b4-system-heading">
           <div className={styles.inner}>
             <h2 id="b4-system-heading" className="display-heading display-heading-md">
