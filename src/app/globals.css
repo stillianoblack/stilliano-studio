@@ -7828,3 +7828,10 @@ a.work-card {
 .case-section-dark .case-genius-experiment .case-montage-artifact-figure {
   margin-top: 0;
 }
+
+img,
+video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
