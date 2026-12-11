@@ -40,16 +40,16 @@ export const homeMediaTechImage = {
 /** Caiden's Courage — one hero + supporting visuals */
 export const homeCaidenImages = {
   hero: {
-    src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp",
+    src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero-home.webp",
     alt: "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
   },
   support: [
     {
-      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp",
+      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action-home.webp",
       alt: "B-4 interactive learning experience for students, educators, and families.",
     },
     {
-      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/DifferentMinds_Campaign%20copy.webp",
+      src: "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/DifferentMinds_Campaign-home.webp",
       alt: "Different Minds campaign artwork for Caiden's Courage.",
     },
   ],
@@ -57,7 +57,7 @@ export const homeCaidenImages = {
 
 /** Montage founder section imagery */
 export const homeMontageImage = {
-  src: "/images/Selected%20Works/MontageCMS/montagecms-hero.webp",
+  src: "/images/Selected%20Works/MontageCMS/montagecms-hero-home.webp",
   alt: "Montage media technology platform",
 } as const;
 

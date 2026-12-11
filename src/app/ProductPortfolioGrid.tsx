@@ -9,6 +9,7 @@ import {
 } from "@/data/selected-work";
 import { homeOnlyWorkProjects } from "@/data/home-selected-work";
 import { FoxOneCard } from "./FoxOneCard";
+import { projectVisibility } from "@/data/project-visibility";
 import styles from "./work-showcase.module.css";
 import homeStyles from "./home-editorial.module.css";
 
@@ -251,7 +252,7 @@ export function ProductPortfolioGrid() {
           {projects.map((project) => (
             <VisualProjectBlock key={project.slug} project={project} />
           )).flatMap((block, index) =>
-            projects[index]?.slug === "genius-sports"
+            projectVisibility.foxOne && projects[index]?.slug === "genius-sports"
               ? [block, <FoxOneCard key="fox-one" />]
               : [block],
           )}

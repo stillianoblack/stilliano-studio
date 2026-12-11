@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import {
   homeCaidenImages,
   homeCareerPoints,
@@ -16,7 +17,8 @@ import {
   buildPageMetadata,
   pageTitle,
 } from "@/data/site-seo";
-import { FoxOneCard } from "./FoxOneCard";
+import { portraitImage, portraitSizes } from "@/data/portrait-image";
+import { HbcuBasketballHero } from "./HbcuBasketballHero";
 import styles from "./page.module.css";
 import homeStyles from "./home-editorial.module.css";
 
@@ -28,6 +30,13 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Home() {
+  preload(portraitImage.src, {
+    as: "image",
+    imageSrcSet: portraitImage.srcSet,
+    imageSizes: portraitSizes.home,
+    fetchPriority: "high",
+  });
+
   const publishedIdeas = homeIdeaItems.filter(
     (item): item is HomeIdeaItem & { href: string } => Boolean(item.href) && !item.placeholder,
   );
@@ -75,8 +84,12 @@ export default function Home() {
             </div>
             <div className={homeStyles.heroPortrait}>
               <img
-                src="/images/Heros/mephoto_headshot%201_portfolio.webp"
-                alt="Tarus D. Stills"
+                src={portraitImage.src}
+                srcSet={portraitImage.srcSet}
+                sizes={portraitSizes.home}
+                alt={portraitImage.alt}
+                width={portraitImage.width}
+                height={portraitImage.height}
                 fetchPriority="high"
                 decoding="async"
               />
@@ -109,9 +122,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={homeStyles.foxHome} aria-label="FOX One / FOX Sports">
+        <section className={homeStyles.foxHome} aria-label="HBCU GO Basketball">
           <div className={styles.inner}>
-            <FoxOneCard />
+            <HbcuBasketballHero />
           </div>
         </section>
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { FoxOneAccess } from "../../FoxOneAccess";
+import { projectVisibility } from "@/data/project-visibility";
 import { buildPageMetadata } from "@/data/site-seo";
 import styles from "../../page.module.css";
 import homeStyles from "../../home-editorial.module.css";
@@ -20,6 +22,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function StreamingExperiencePage() {
+  if (!projectVisibility.foxOne) redirect("/product");
+
   return (
     <div className={`${styles.page} ${homeStyles.home}`}>
       <main>

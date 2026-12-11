@@ -64,7 +64,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.48);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .heroIntro {
@@ -240,7 +240,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.48);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .tlSection {
@@ -552,7 +552,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.42);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .careerValue {
@@ -959,7 +959,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.42);
+  color: rgba(20, 20, 19, 0.62);
 }
 
 .visualProjectTitle {

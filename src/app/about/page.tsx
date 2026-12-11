@@ -5,6 +5,7 @@ import {
   IDENTITY_SUPPORTING_COPY,
   buildPageMetadata,
 } from "@/data/site-seo";
+import { portraitImage, portraitSizes } from "@/data/portrait-image";
 import aboutStyles from "./about.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -76,8 +77,12 @@ export default function AboutPage() {
                 </div>
                 <div className={aboutStyles.heroMask}>
                   <img
-                    src="/images/Heros/mephoto_headshot%201_portfolio.webp"
-                    alt="Tarus D. Stills"
+                    src={portraitImage.src}
+                    srcSet={portraitImage.srcSet}
+                    sizes={portraitSizes.about}
+                    alt={portraitImage.alt}
+                    width={portraitImage.width}
+                    height={portraitImage.height}
                     fetchPriority="high"
                     decoding="async"
                   />
