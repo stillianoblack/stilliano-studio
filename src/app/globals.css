@@ -377,6 +377,19 @@ video {
   color: var(--text-muted);
 }
 
+.case-hbcugo-ux .case-hbcugo-audience-loop-figure {
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+}
+
+.case-hbcugo-ux-stages {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.case-hbcugo-ux .case-genius-video {
+  object-fit: contain;
+  background: #070b14;
+}
+
 .case-hbcugo-audience-loop {
   margin-top: clamp(7.5rem, 14vw, 11rem);
 }

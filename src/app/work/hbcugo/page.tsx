@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildPageMetadata } from "@/data/site-seo";
 import { CaseYouTubePlayCard } from "../../CaseYouTubePlayCard";
+import { HbcugoInteractionFilm } from "../../HbcugoInteractionFilm";
+import { HbcugoOverviewFilm } from "../../HbcugoOverviewFilm";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
 import styles from "../../page.module.css";
 
@@ -395,19 +397,7 @@ export default function HBCUGoCaseStudyPage() {
               culture?
             </h2>
             <div className="case-overview-video">
-              <video
-                className="case-overview-video-media"
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label="HBCUgo navigation and interface preview"
-              >
-                <source
-                  src="/videos/Open_WIP_RandF_HBCUGO_071822.mp4"
-                  type="video/mp4"
-                />
-              </video>
+              <HbcugoOverviewFilm />
             </div>
             <div className="case-overview-strategy-only">
               <p className="case-overview-kicker">Audience Expansion Strategy</p>
@@ -433,6 +423,61 @@ export default function HBCUGoCaseStudyPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        <section
+          className="case-section case-hbcugo-ux section-spacing"
+          aria-labelledby="ux-heading"
+        >
+          <div className={styles.inner}>
+            <p className="case-overview-kicker">UX &amp; Interaction Design</p>
+            <h2 id="ux-heading" className="display-heading display-heading-xl">
+              Building the HBCU sports audience loop.
+            </h2>
+            <p className="case-section-lead">
+              I led the product experience across mobile, web, and connected
+              television, connecting how fans discover games, engage with live
+              programming, and return for future content.
+            </p>
+            <figure className="case-hbcugo-audience-loop-figure">
+              <img
+                src={AUDIENCE_LOOP_DIAGRAM}
+                alt="HBCU GO mobile audience journey across three phones: onboarding, an upcoming game, and live football with a Grambling and SCSU scoreboard, labeled Anticipation, Action, and Recap"
+                loading="lazy"
+                decoding="async"
+                width={1920}
+                height={1080}
+              />
+            </figure>
+            <div className="case-grid case-grid--3 case-hbcugo-ux-stages">
+              <article className="case-card case-card--light">
+                <h3 className="case-card-title">Anticipation</h3>
+                <p className="case-card-body">
+                  Helping fans discover upcoming games, explore teams, and prepare
+                  for game day.
+                </p>
+              </article>
+              <article className="case-card case-card--light">
+                <h3 className="case-card-title">Action</h3>
+                <p className="case-card-body">
+                  Bringing live programming and relevant game information into the
+                  viewing experience.
+                </p>
+              </article>
+              <article className="case-card case-card--light">
+                <h3 className="case-card-title">Recap</h3>
+                <p className="case-card-body">
+                  Helping fans follow results and discover what comes next.
+                </p>
+              </article>
+            </div>
+            <HbcugoInteractionFilm
+              src="/videos/hbcugo-platform.mp4"
+              poster="/videos/hbcugo-platform-poster.jpg"
+              ariaLabel="HBCU GO web interaction walkthrough"
+              summary="Home, live sports discovery, schedules, on-demand, and search across the HBCU GO web experience."
+            />
           </div>
         </section>
 
@@ -655,16 +700,6 @@ export default function HBCUGoCaseStudyPage() {
                 Building the HBCU Sports Audience Loop - Connecting discovery, engagement,
                 and retention across mobile, web, and streaming platforms.
               </p>
-              <figure className="case-hbcugo-audience-loop-figure">
-                <img
-                  src={AUDIENCE_LOOP_DIAGRAM}
-                  alt="HBCU sports audience loop — mobile journey diagram"
-                  loading="lazy"
-                  decoding="async"
-                  width={1920}
-                  height={1080}
-                />
-              </figure>
               <div className="case-hbcugo-audience-loop-flow" role="list">
                 {audienceLoopStages.map((stage) => (
                   <div key={stage.title} className="case-hbcugo-audience-loop-stage" role="listitem">
@@ -755,16 +790,6 @@ export default function HBCUGoCaseStudyPage() {
                   </figure>
                 ))}
               </div>
-              <figure className="case-journey-still case-journey-still--full">
-                <img
-                  src="/images/Selected%20Works/HBCUgo/HBCUGO_matchup.webp"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width={1920}
-                  height={1080}
-                />
-              </figure>
             </div>
           </div>
         </section>
