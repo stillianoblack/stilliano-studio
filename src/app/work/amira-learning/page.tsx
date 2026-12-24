@@ -3,12 +3,14 @@ import Link from "next/link";
 import { buildPageMetadata } from "@/data/site-seo";
 import { CaseCinematicVideo } from "../../CaseCinematicVideo";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
+import { CaseStudyImpactMetrics } from "@/app/CaseStudyImpactMetrics";
+import { amiraLearningImpactMetrics } from "@/data/amira-learning-case-study";
 import styles from "../../page.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Amira Learning",
   description:
-    "How gameplay systems, emotional reinforcement, and progression loops help students want to keep learning — an Amira AI Learning case study.",
+    "UX Product Design Leader case study: how gameplay systems, emotional reinforcement, and progression loops help students want to keep learning.",
   path: "/work/amira-learning",
 });
 
@@ -190,7 +192,7 @@ const productFocus = [
 const outcomeBullets = [
   "Encouraged stronger repeat participation through progression and reward systems",
   "Designed emotional feedback systems that reinforced learning momentum",
-  "Increased engagement through gamified interaction loops",
+  "Designed gamified interaction loops to support participation",
   "Helped transform literacy practice into a more interactive experience",
   "Built scalable engagement systems supporting both classroom and mobile learning",
 ];
@@ -296,6 +298,13 @@ export default function AmiraLearningCaseStudyPage() {
         </section>
 
         <ExecutiveSummary slug="amira-learning" />
+
+        <CaseStudyImpactMetrics
+          headingId="amira-impact-heading"
+          heading="Results & Business Impact"
+          lead="These figures describe platform reach and the documented cross-functional team. Engagement, retention, and literacy improvement percentages are not claimed here."
+          metrics={amiraLearningImpactMetrics}
+        />
 
         {/* 2 — AI learning experience campaign */}
         <section

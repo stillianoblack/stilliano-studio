@@ -6,6 +6,7 @@ import {
   buildPageMetadata,
 } from "@/data/site-seo";
 import { portraitImage, portraitSizes } from "@/data/portrait-image";
+import { HomeSpeakingSection } from "../HomeSpeakingSection";
 import aboutStyles from "./about.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -29,7 +30,7 @@ const selectedExperience = [
   },
   {
     org: "Amira Learning",
-    role: "Interactive Creative Director",
+    role: "UX Product Design Leader",
   },
   {
     org: "MontageCMS / CutClass",
@@ -159,22 +160,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section
-          id="speaking"
-          className={`${aboutStyles.section} ${aboutStyles.sectionAlt}`}
-          aria-labelledby="speaking-heading"
-        >
-          <div className={`${aboutStyles.inner} ${aboutStyles.blockInner}`}>
-            <p className={aboutStyles.kicker}>Speaking</p>
-            <h2 id="speaking-heading" className={aboutStyles.heading}>
-              Creative Leadership
-            </h2>
-            <p className={aboutStyles.prose}>
-              Ideas on media, technology, storytelling, and culture — shared through talks,
-              panels, and creative leadership conversations.
-            </p>
-          </div>
-        </section>
+        <HomeSpeakingSection />
 
         <section className={aboutStyles.section} aria-labelledby="current-work-heading">
           <div className={`${aboutStyles.inner} ${aboutStyles.blockInner}`}>

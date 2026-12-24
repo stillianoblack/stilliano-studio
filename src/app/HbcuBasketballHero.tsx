@@ -5,7 +5,7 @@ import Link from "next/link";
 import homeStyles from "./home-editorial.module.css";
 
 const VIDEO = "/videos/HBCUgo/hbcugo_basketball_clip_02_1080p_-min.mp4";
-const POSTER = "/videos/HBCUgo/hbcugo_basketball_clip_02_poster.jpg";
+const POSTER = "/videos/HBCUgo/hbcugo_basketball_clip_02_poster.webp";
 
 export function HbcuBasketballHero() {
   const mediaRef = useRef<HTMLDivElement>(null);

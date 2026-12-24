@@ -7,7 +7,7 @@ import homeStyles from "../home-editorial.module.css";
 export const metadata: Metadata = buildPageMetadata({
   title: "Selected Work",
   description:
-    "Selected product and platform work from Tarus D. Stills across streaming, CTV, sports, education, and entertainment.",
+    "Selected product and platform work from Tarus D. Stills across streaming, CTV, sports, insurance, education, and entertainment.",
   path: "/product",
 });
 
@@ -26,8 +26,8 @@ export default function ProductPage() {
               Portfolio
             </h1>
             <p className={homeStyles.tlLead}>
-              Selected product and platform work across streaming, CTV, sports, education,
-              and entertainment.
+              Selected product and platform work across streaming, CTV, sports, insurance,
+              education, and entertainment.
             </p>
           </div>
         </section>

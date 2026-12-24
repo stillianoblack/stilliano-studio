@@ -170,14 +170,23 @@
 .projectMediaGrid[data-project="caidens-courage"] .projectMediaCardWide,
 .projectMediaGrid[data-project="caidens-courage"] .projectMediaCardFit,
 .projectMediaGrid[data-project="local-now"] .projectMediaCardWide,
-.projectMediaGrid[data-project="local-now"] .projectMediaCardFit {
+.projectMediaGrid[data-project="local-now"] .projectMediaCardFit,
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaCardWide,
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaCardFit,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaCardWide,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaCardFit,
+.projectMediaGrid[data-project="state-farm-architecture"] .projectMediaCardWide,
+.projectMediaGrid[data-project="state-farm-architecture"] .projectMediaCardFit {
   min-height: unset;
 }
 
 /* HBCUgo + Amira + Local Now — rounded panels, no border stroke */
 .projectMediaGrid[data-project="hbcugo"] .projectMediaCard,
 .projectMediaGrid[data-project="amira-learning"] .projectMediaCard,
-.projectMediaGrid[data-project="local-now"] .projectMediaCard {
+.projectMediaGrid[data-project="local-now"] .projectMediaCard,
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaCard,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaCard,
+.projectMediaGrid[data-project="state-farm-architecture"] .projectMediaCard {
   border-radius: clamp(10px, 1.25vw, 12px);
   border: none;
   box-shadow: none;
@@ -260,6 +269,18 @@ button.projectMediaCard {
 @media (min-width: 960px) {
   .projectMediaCard:not(.projectMediaCardCenteredMedia) .projectMediaImage {
     object-fit: cover !important;
+    width: 100%;
+    height: 100%;
+  }
+
+  .projectMediaGrid[data-project="state-farm-architecture"]
+    .projectMediaCard
+    .projectMediaImage,
+  .projectMediaGrid[data-project="state-farm-architecture"]
+    .projectMediaCard
+    .projectVideo {
+    object-fit: contain !important;
+    object-position: center;
     width: 100%;
     height: 100%;
   }
@@ -612,6 +633,27 @@ button.projectMediaCard {
 }
 
 /* Portfolio listing: Caiden images keep their native proportions inside the shared grid. */
+.projectMediaGrid.homeCaidenMedia .projectMediaCard,
+.projectMediaGrid.homeCaidenMedia .projectMediaCardWide {
+  background: #f4f1ea;
+}
+
+.projectMediaGrid.homeCaidenMedia .projectMediaImage,
+.projectMediaGrid.homeCaidenMedia .projectMediaCardFit .projectMediaImage,
+.projectMediaGrid.homeCaidenMedia .projectMediaCardWide .projectMediaImage {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+}
+
+@media (min-width: 960px) {
+  .projectMediaGrid.homeCaidenMedia .projectMediaCard .projectMediaImage,
+  .projectMediaGrid.homeCaidenMedia .projectMediaCard:nth-child(3) .projectMediaImage {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+}
+
 .projectMediaGrid.portfolioNativeGrid {
   height: auto;
   max-height: none;
@@ -759,6 +801,16 @@ button.projectMediaCard {
   object-position: center center !important;
 }
 
+.projectMediaGrid.homeCaidenMedia[data-project="caidens-courage"] .projectMediaCard:not(.projectMediaCardWide) .projectMediaImage {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+.projectMediaGrid.homeCaidenMedia[data-project="caidens-courage"] .projectMediaCardWide .projectMediaImage {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
 .projectMediaGrid[data-project="montagecms"] .projectMediaCard:nth-child(2) .projectMediaImage {
   object-fit: cover !important;
   object-position: center center !important;
@@ -779,6 +831,22 @@ button.projectMediaCard {
 
 .projectMediaGrid[data-project="genius-sports"] .projectMediaCard:nth-child(3) .projectMediaImage {
   object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaCard,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaCard {
+  background: #e8eaef;
+}
+
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaCardFit,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaCardFit {
+  background: #e8eaef;
+}
+
+.projectMediaGrid[data-project="state-farm-claims"] .projectMediaImage,
+.projectMediaGrid[data-project="mystatefarm"] .projectMediaImage {
+  object-fit: contain !important;
   object-position: center center !important;
 }
 

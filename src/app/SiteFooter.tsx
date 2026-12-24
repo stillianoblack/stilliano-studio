@@ -16,9 +16,6 @@ export function SiteFooter() {
       <span className={styles.footerCopyright}>
         © {new Date().getFullYear()} Tarus D. Stills
       </span>
-      <a className={styles.footerPortfolio} href="https://tdstills.com">
-        Creative Portfolio
-      </a>
     </footer>
   );
 }

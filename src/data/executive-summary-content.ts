@@ -10,10 +10,15 @@ export type ExecutiveSummaryData = {
   /** Optional label override for the role field (e.g. "Case Study Role"). */
   roleLabel?: string;
   team: ExecutiveSummaryTeam;
+  teamLabel?: string;
   duration?: string;
   industry?: string;
+  industryLabel?: string;
   ownership: readonly string[];
+  ownershipLabel?: string;
   executivePartners?: readonly string[];
+  executivePartnersLabel?: string;
+  businessOutcomeLabel?: string;
   buildSpeed?: string;
   businessOutcome: string;
 };
@@ -48,32 +53,35 @@ export const executiveSummaryBySlug = {
       "Created the zero-to-one framework for an independent streaming platform connecting creator workflows, audience engagement, and cross-platform entertainment experiences.",
   },
   "caidens-courage": {
-    role: "Director, Creative Technology",
-    roleLabel: "Case Study Role",
-    team: "Cross-functional team spanning engineering, AI, illustration, curriculum, educators, motion, and creative production.",
+    role: "Product & Design Lead, Creative Technologist",
+    roleLabel: "Role",
+    team: "Children, families and educators.",
+    teamLabel: "Primary audiences",
     duration: "2023 – Present",
-    industry: "Entertainment • Education • Gaming",
+    industry: "Education Technology",
+    ownershipLabel: "Responsibilities",
     ownership: [
-      "Product Vision",
-      "Platform Architecture",
-      "Creative Technology",
-      "Experience Strategy",
-      "AI Integration",
-      "Interactive Systems",
-      "Technical Prototyping",
-      "Data + Analytics",
-      "Creative Direction",
+      "Product vision and strategy",
+      "Product architecture",
+      "UX and UI design",
+      "Interaction design",
+      "Design systems",
+      "Digital product development",
+      "Educational experience design",
+      "Product commercialization",
+      "Distribution",
+      "Testing and iteration",
     ],
     executivePartners: [
-      "Engineering",
-      "AI Development",
-      "Educators",
-      "Families",
-      "Camp Directors",
-      "School Leaders",
+      "Student experience",
+      "Family portal",
+      "Facilitator portal",
+      "Administrative portal",
     ],
+    executivePartnersLabel: "Product experiences",
+    businessOutcomeLabel: "Leadership",
     businessOutcome:
-      "Built and shipped a connected children's product ecosystem spanning interactive learning, games, publishing, educator tools, AI-assisted experiences, and real-world pilot programs.",
+      "I led the product from its initial concept through design, development and launch, connecting the physical reading experience with a digital platform that supports continued learning at home and in the classroom.",
   },
   hbcugo: {
     role: "Head of Product, Design & Content",
@@ -102,7 +110,7 @@ export const executiveSummaryBySlug = {
       "Expanded the streaming ecosystem across Roku, Apple TV, Fire TV, mobile, and web while defining product strategy that supported audience growth and platform expansion.",
   },
   "amira-learning": {
-    role: "Interactive Creative Director",
+    role: "UX Product Design Leader",
     team: {
       intro: "15+ Cross-functional including:",
       members: [
@@ -134,7 +142,7 @@ export const executiveSummaryBySlug = {
       "Education Leadership",
     ],
     businessOutcome:
-      "Defined product strategy and interactive learning systems for an AI-powered literacy platform improving student engagement and educational outcomes.",
+      "Defined product strategy and interactive learning systems for an AI-powered literacy platform used by 4M+ students.",
   },
   "genius-sports": {
     role: "Principal Product Designer",
@@ -149,6 +157,66 @@ export const executiveSummaryBySlug = {
     ],
     businessOutcome:
       "Defined strategic product experiences connecting sports organizations, sportsbooks, and fans through interactive engagement products.",
+  },
+  "state-farm-claims": {
+    role: "Experience Architect & Design Team Lead",
+    team: "Cross-functional claims experience team spanning design, research, content, product, and engineering.",
+    industry: "Insurance & Financial Services",
+    ownership: [
+      "Experience strategy and vision",
+      "Design leadership and coordination",
+      "Planning and scope definition",
+      "Information architecture",
+      "Design execution and validation",
+    ],
+    businessOutcome:
+      "Defined a connected claims ecosystem that made filing, tracking, process education, and self-service tools easier to discover across desktop and mobile.",
+  },
+  mystatefarm: {
+    role: "Experience Architect & Design Team Lead",
+    team: "Cross-functional portal team spanning design, research, content, product, and engineering.",
+    industry: "Insurance & Financial Services",
+    ownership: [
+      "Experience strategy and vision",
+      "Team leadership and design coordination",
+      "Planning and scope definition",
+      "Information architecture",
+      "Research-informed design execution and validation",
+    ],
+    businessOutcome:
+      "Established a shared architecture for managing products, services, and account information across the authenticated customer portal.",
+  },
+  "us-bank": {
+    role: "Manager, Product Design II — Business Banking",
+    team: "Six design team members focused on business banking experiences.",
+    industry: "Banking & Financial Services",
+    ownership: [
+      "People management",
+      "Design leadership",
+      "Business banking experiences",
+      "Enterprise integration",
+      "Cross-functional partnership",
+      "Design execution",
+    ],
+    businessOutcome:
+      "Led six design team members focused on business banking experiences and supporting the strategic integration of State Farm banking services into U.S. Bank.",
+  },
+  "state-farm-architecture": {
+    role: "Information Architect & Design Lead",
+    team: "Led 3 designers and 2 content strategists.",
+    duration: "2015–2020",
+    industry: "Enterprise Digital Experience",
+    industryLabel: "Scope",
+    ownership: [
+      "Information Architecture",
+      "UX Strategy",
+      "Service Design",
+      "Content Strategy",
+      "UI Design",
+    ],
+    ownershipLabel: "Disciplines",
+    businessOutcome:
+      "Established a shared information architecture and service-design direction for navigating insurance, banking, investments, and customer services across the State Farm digital ecosystem.",
   },
   "state-farm": {
     role: "Principal UX Architect",

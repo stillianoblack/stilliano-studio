@@ -7,7 +7,7 @@ import {
 } from "@/data/executive-summary-content";
 
 type ExecutiveSummaryProps = {
-  slug: ExecutiveSummarySlug;
+  slug?: ExecutiveSummarySlug;
   data?: ExecutiveSummaryData;
 };
 
@@ -60,15 +60,20 @@ function BulletValue({ items }: { items: readonly string[] }) {
 }
 
 export function ExecutiveSummary({ slug, data }: ExecutiveSummaryProps) {
-  const summary: ExecutiveSummaryData = data ?? executiveSummaryBySlug[slug];
+  const summary: ExecutiveSummaryData | undefined =
+    data ?? (slug ? executiveSummaryBySlug[slug] : undefined);
+  if (!summary) {
+    throw new Error("ExecutiveSummary requires a slug or summary data.");
+  }
+  const headingId = `${slug ?? "draft"}-executive-summary-heading`;
 
   return (
     <section
       className="case-section executive-summary section-spacing"
-      aria-labelledby={`${slug}-executive-summary-heading`}
+      aria-labelledby={headingId}
     >
       <div className={styles.inner}>
-        <h2 id={`${slug}-executive-summary-heading`} className="executive-summary-sr-only">
+        <h2 id={headingId} className="executive-summary-sr-only">
           Executive Summary
         </h2>
         <div className="executive-summary-grid">
@@ -76,7 +81,7 @@ export function ExecutiveSummary({ slug, data }: ExecutiveSummaryProps) {
             <p className="executive-summary-value">{summary.role}</p>
           </SummaryBlock>
 
-          <SummaryBlock label="Team">
+          <SummaryBlock label={summary.teamLabel ?? "Team"}>
             <TeamValue team={summary.team} />
           </SummaryBlock>
 
@@ -87,17 +92,17 @@ export function ExecutiveSummary({ slug, data }: ExecutiveSummaryProps) {
           ) : null}
 
           {"industry" in summary && summary.industry ? (
-            <SummaryBlock label="Industry">
+            <SummaryBlock label={summary.industryLabel ?? "Industry"}>
               <p className="executive-summary-value">{summary.industry}</p>
             </SummaryBlock>
           ) : null}
 
-          <SummaryBlock label="Ownership">
+          <SummaryBlock label={summary.ownershipLabel ?? "Ownership"}>
             <BulletValue items={summary.ownership} />
           </SummaryBlock>
 
           {"executivePartners" in summary && summary.executivePartners?.length ? (
-            <SummaryBlock label="Executive Partners">
+            <SummaryBlock label={summary.executivePartnersLabel ?? "Executive Partners"}>
               <BulletValue items={summary.executivePartners} />
             </SummaryBlock>
           ) : null}
@@ -108,7 +113,7 @@ export function ExecutiveSummary({ slug, data }: ExecutiveSummaryProps) {
             </SummaryBlock>
           ) : null}
 
-          <SummaryBlock label="Business Outcome" fullWidth>
+          <SummaryBlock label={summary.businessOutcomeLabel ?? "Business Outcome"} fullWidth>
             <p className="executive-summary-value executive-summary-value--outcome">
               {summary.businessOutcome}
             </p>

@@ -9,6 +9,13 @@ export type PortfolioWorkItem = {
 
 export const portfolioWorkItems: PortfolioWorkItem[] = [
   {
+    slug: "us-bank",
+    title: "U.S. Bank",
+    desc: "Design leadership for six design team members supporting business banking experiences and the State Farm integration into the U.S. Bank ecosystem.",
+    image: "/images/Selected%20Works/USBank/us-bank-portfolio-hero.webp",
+    href: "/portfolio/usbank",
+  },
+  {
     slug: "caidens-courage",
     title: "Caiden's Courage",
     desc: "Building an original children's franchise that unifies publishing, interactive learning, AI, games, and education into one connected product ecosystem.",
@@ -21,6 +28,22 @@ export const portfolioWorkItems: PortfolioWorkItem[] = [
     desc: "Streaming strategy, CTV experience design, and fan engagement systems for HBCU sports and culture.",
     image: "/images/Portfolio%20Cards/HBCUgoCOmputer_stilliano.webp",
     href: "/work/hbcugo",
+  },
+  {
+    slug: "state-farm-claims",
+    title: "State Farm Claims",
+    desc: "Experience architecture and design leadership for a unified digital claims journey spanning filing, tracking, education, and self-service.",
+    image:
+      "/images/Selected%20Works/StateFarm/Claims/Hero_Thumbnail_state-farm-claims-full-page.webp",
+    href: "/work/state-farm-claims",
+  },
+  {
+    slug: "mystatefarm",
+    title: "MyStateFarm",
+    desc: "Information architecture and design leadership for State Farm’s authenticated customer portal across account management, billing, claims, and help.",
+    image:
+      "/images/Selected%20Works/StateFarm/MyStatefarm/Thumbnails_MyAccount_state-farm-hero.webp",
+    href: "/work/mystatefarm",
   },
   {
     slug: "amira-learning",
@@ -53,6 +76,6 @@ export const portfolioWorkItems: PortfolioWorkItem[] = [
     slug: "dc-comics",
     title: "DC Comics",
     desc: "Led every aspect of the creative process — from concept development and UX design to animation and sound design — transforming iconic IP into interactive, story-driven digital experiences.",
-    image: "/images/Portfolio%20Cards/dccomics_card_stilliano.png",
+    image: "/images/Portfolio%20Cards/dccomics_card_stilliano.webp",
   },
 ];

@@ -89,7 +89,7 @@ export const homeCareerPoints: HomeCareerPoint[] = [
   {
     id: "genius",
     org: "Genius Sports",
-    value: "+50% Fan Engagement",
+    value: "Fan Engagement OS",
     label: "Interactive sports experiences",
   },
   {

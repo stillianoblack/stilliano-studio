@@ -86,11 +86,16 @@ export function MoreWorkSection() {
   const [canScrollNext, setCanScrollNext] = useState(false);
 
   const items = useMemo(() => {
-    const currentSlug = pathname?.replace(/^\/work\//, "").replace(/\/$/, "");
-    if (!currentSlug) {
+    if (!pathname) {
       return portfolioWorkItems;
     }
-    return portfolioWorkItems.filter((item) => item.slug !== currentSlug);
+    const currentSlug = pathname
+      .replace(/^\/work\//, "")
+      .replace(/^\/portfolio\//, "")
+      .replace(/\/$/, "");
+    return portfolioWorkItems.filter(
+      (item) => item.href !== pathname && item.slug !== currentSlug,
+    );
   }, [pathname]);
 
   const updateScrollState = useCallback(() => {

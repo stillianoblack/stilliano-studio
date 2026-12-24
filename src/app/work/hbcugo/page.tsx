@@ -5,6 +5,8 @@ import { CaseYouTubePlayCard } from "../../CaseYouTubePlayCard";
 import { HbcugoInteractionFilm } from "../../HbcugoInteractionFilm";
 import { HbcugoOverviewFilm } from "../../HbcugoOverviewFilm";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
+import { CaseStudyImpactMetrics } from "@/app/CaseStudyImpactMetrics";
+import { hbcuGoImpactMetrics } from "@/data/hbcugo-case-study";
 import styles from "../../page.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -263,7 +265,7 @@ function AudienceOrbit() {
       </svg>
       <img
         className="case-audience-hub"
-        src="/images/hbcu-go/hbcugo-logo.png"
+        src="/images/hbcu-go/hbcugo-logo.webp"
         alt="HBCU GO"
         width={966}
         height={658}
@@ -314,6 +316,14 @@ export default function HBCUGoCaseStudyPage() {
         </section>
 
         <ExecutiveSummary slug="hbcugo" />
+
+        <CaseStudyImpactMetrics
+          headingId="hbcugo-impact-heading"
+          heading="Results & Business Impact"
+          lead="These figures describe audience growth, year-over-year growth, budget responsibility, and cross-functional collaboration during the HBCU GO platform expansion."
+          note="Audience growth during platform expansion was an organizational outcome of the broader product and creative work. The 29% figure is year-over-year growth attributed to The Culture Rebuild and is separate from the monthly active user range."
+          metrics={hbcuGoImpactMetrics}
+        />
 
         <section
           className="case-section section-spacing"
@@ -474,7 +484,7 @@ export default function HBCUGoCaseStudyPage() {
             </div>
             <HbcugoInteractionFilm
               src="/videos/hbcugo-platform.mp4"
-              poster="/videos/hbcugo-platform-poster.jpg"
+              poster="/videos/hbcugo-platform-poster.webp"
               ariaLabel="HBCU GO web interaction walkthrough"
               summary="Home, live sports discovery, schedules, on-demand, and search across the HBCU GO web experience."
             />

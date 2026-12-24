@@ -1,0 +1,450 @@
+.projectNav {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.projectNavInner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.9rem var(--pad-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.overviewLink,
+.projectNavLink,
+.projectNavActive {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.overviewLink {
+  letter-spacing: 0.12em;
+}
+
+.projectNavList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectNavActive {
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.overviewLink:focus-visible,
+.projectNavLink:focus-visible,
+.projectNavActive:focus-visible,
+.auditToggle:focus-visible,
+.relatedLink:focus-visible {
+  outline: 2px solid rgba(50, 85, 150, 0.7);
+  outline-offset: 3px;
+}
+
+.leadershipInner,
+.studyInner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.leadershipHeading {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.leadershipGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.leadershipGrid dt {
+  margin: 0 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.55);
+}
+
+.leadershipGrid dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.leadershipCopy,
+.studyCopy,
+.captionNote {
+  max-width: 68ch;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.studyHero {
+  padding: calc(4.75rem + clamp(1.5rem, 4vw, 3rem)) 0 clamp(2rem, 5vw, 3rem);
+}
+
+.heroFigure {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.studyEyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.55);
+}
+
+.studyTitle {
+  margin: 0;
+}
+
+.studyHeadline {
+  max-width: 18ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.studyLead {
+  max-width: 68ch;
+  margin: 1.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 4vw, 3rem);
+}
+
+.pair figure,
+.pair :global(.case-montage-artifact-figure) {
+  height: auto;
+  margin-top: 0;
+}
+
+.pair :global(.case-montage-artifact-figure img),
+.containMedia img {
+  object-fit: contain;
+  background: #fff;
+}
+
+.finding {
+  margin: 1.75rem 0 0;
+  padding: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.findingValue {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.findingLabel {
+  max-width: 28ch;
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.taskList,
+.stageList,
+.plainList {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.taskList li,
+.stageList li,
+.plainList li {
+  max-width: 68ch;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.taskList strong,
+.stageList strong {
+  color: var(--text);
+}
+
+.auditGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.auditCard {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.auditCard h3 {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.auditCard ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.auditToggle {
+  margin-top: 1.25rem;
+  padding: 0.7rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.relatedRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.relatedLink {
+  display: grid;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.relatedLink img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #111;
+}
+
+.relatedLink span {
+  font-weight: 650;
+}
+
+.overviewList {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overviewItem {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+}
+
+.overviewItem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #111;
+}
+
+.overviewIndex {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(20, 20, 19, 0.55);
+}
+
+.overviewItem h2 {
+  margin: 0;
+}
+
+.overviewItem p {
+  max-width: 46ch;
+  margin: 0.85rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.overviewItem a {
+  display: inline-flex;
+  margin-top: 1rem;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.navShowcase {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.navTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.navTab,
+.navTabActive {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.navTabActive {
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.navTab:focus-visible,
+.navTabActive:focus-visible,
+.navEnlarge:focus-visible {
+  outline: 2px solid rgba(50, 85, 150, 0.7);
+  outline-offset: 3px;
+}
+
+.navStage {
+  margin: 0;
+}
+
+.navEnlarge {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.navFrames {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #fff;
+}
+
+.navFrame,
+.navFrameActive {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.navFrameActive {
+  opacity: 1;
+}
+
+.navFramesInstant .navFrame,
+.navFramesInstant .navFrameActive {
+  transition: none;
+}
+
+.navEnlargeLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navFrame,
+  .navFrameActive {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .leadershipGrid,
+  .auditGrid,
+  .relatedRow,
+  .overviewItem {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .projectNavInner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

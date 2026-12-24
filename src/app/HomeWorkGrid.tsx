@@ -1,36 +1,99 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import {
-  entertainmentMediaProjects,
   featuredWorkProjects,
   type FeaturedWorkProject,
   type ProjectMediaItem,
 } from "@/data/selected-work";
-import { homeOnlyWorkProjects, homeSelectedWorkSlugs } from "@/data/home-selected-work";
+import {
+  homeCaidenMedia,
+  homeFeaturedWork,
+  homeOnlyWorkProjects,
+  homeSelectedWorkSlugs,
+} from "@/data/home-selected-work";
 import styles from "./work-showcase.module.css";
 import homeStyles from "./home-editorial.module.css";
 
-const homeCategories: Record<string, string> = {
-  hbcugo: "Head of Product, Design & Content",
-  "local-now": "Product Design Lead",
-  "caidens-courage": "Director, Creative Technology",
-  montagecms: "Head of Product & Design",
-  "amira-learning": "Interactive Creative Director",
-};
+function HomeProjectVideo({
+  item,
+  mediaStyle,
+}: {
+  item: ProjectMediaItem;
+  mediaStyle?: React.CSSProperties;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const fallback = item.fallbackImage ?? item.poster ?? item.image;
 
-function isExternalHref(href: string) {
-  return href.startsWith("http://") || href.startsWith("https://");
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduceMotion || failed) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          video.muted = true;
+          void video.play().catch(() => setFailed(true));
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.35, 0.7] },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [failed, reduceMotion]);
+
+  if ((reduceMotion || failed) && fallback) {
+    return (
+      <img
+        className={styles.projectMediaImage}
+        src={fallback}
+        alt={item.label}
+        style={mediaStyle}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={videoRef}
+      className={styles.projectVideo}
+      src={item.video}
+      poster={item.poster}
+      style={mediaStyle}
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-label={item.label}
+      onError={() => setFailed(true)}
+    >
+      {item.video?.endsWith(".mov") ? (
+        <source src={item.video} type="video/quicktime" />
+      ) : null}
+    </video>
+  );
 }
 
 function ProjectMediaCard({
   item,
-  href,
-  ariaLabel,
 }: {
   item: ProjectMediaItem;
-  href?: string;
-  ariaLabel: string;
 }) {
   const className = `${styles.projectMediaCard}${
     item.wide ? ` ${styles.projectMediaCardWide}` : ""
@@ -59,21 +122,10 @@ function ProjectMediaCard({
   };
 
   const media = item.video ? (
-    <video
-      className={styles.projectVideo}
-      src={item.video}
-      poster={item.poster}
-      style={hasMediaStyle ? mediaStyle : undefined}
-      autoPlay
-      loop
-      muted
-      playsInline
-      aria-label={item.label}
-    >
-      {item.video.endsWith(".mov") ? (
-        <source src={item.video} type="video/quicktime" />
-      ) : null}
-    </video>
+    <HomeProjectVideo
+      item={item}
+      mediaStyle={hasMediaStyle ? mediaStyle : undefined}
+    />
   ) : (
     <img
       className={styles.projectMediaImage}
@@ -85,77 +137,74 @@ function ProjectMediaCard({
     />
   );
 
-  if (href && isExternalHref(href)) {
-    return (
-      <a
-        href={href}
-        className={className}
-        style={hasCardStyle ? cardStyle : undefined}
-        aria-label={ariaLabel}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {media}
-      </a>
-    );
-  }
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        className={className}
-        style={hasCardStyle ? cardStyle : undefined}
-        aria-label={ariaLabel}
-      >
-        {media}
-      </Link>
-    );
-  }
-
   return (
-    <div className={className} style={hasCardStyle ? cardStyle : undefined} aria-label={ariaLabel}>
+    <div className={className} style={hasCardStyle ? cardStyle : undefined}>
       {media}
     </div>
   );
 }
 
-function VisualProjectBlock({ project }: { project: FeaturedWorkProject }) {
-  const category = homeCategories[project.slug] ?? project.kicker;
+function VisualProjectBlock({
+  project,
+  copy,
+}: {
+  project: FeaturedWorkProject;
+  copy: (typeof homeFeaturedWork)[number];
+}) {
+  const mediaGrid = (
+    <div
+      className={`${styles.projectMediaGrid}${
+        project.slug === "caidens-courage" ? ` ${styles.homeCaidenMedia}` : ""
+      }`}
+      data-project={project.slug}
+    >
+      {project.media.map((item) => (
+        <ProjectMediaCard key={`${project.slug}-${item.label}`} item={item} />
+      ))}
+    </div>
+  );
 
   return (
     <article className={homeStyles.visualProject}>
       <div className={homeStyles.visualProjectHead}>
-        <p className={homeStyles.workCategory}>{category}</p>
-        <h3 className={homeStyles.visualProjectTitle}>{project.campaignTitle}</h3>
+        <p className={homeStyles.workCategory}>{copy.role}</p>
+        <h3 className={homeStyles.visualProjectTitle}>{copy.title}</h3>
+        <p className={homeStyles.homeProjectHeadline}>{copy.headline}</p>
+        <p className={homeStyles.homeProjectDescription}>{copy.description}</p>
+        {copy.results?.length ? (
+          <div className={homeStyles.homeProjectResults}>
+            <p className={homeStyles.homeProjectResultsKicker}>Results & Impact</p>
+            <ul className={homeStyles.homeProjectResultsList}>
+              {copy.results.map((result) => (
+                <li key={result.label}>
+                  <p className={homeStyles.homeProjectResultsValue}>{result.value}</p>
+                  <p className={homeStyles.homeProjectResultsLabel}>{result.label}</p>
+                </li>
+              ))}
+            </ul>
+            {copy.resultsNote ? (
+              <p className={homeStyles.homeProjectResultsNote}>{copy.resultsNote}</p>
+            ) : null}
+          </div>
+        ) : null}
         {project.href ? (
-          isExternalHref(project.href) ? (
-            <a
-              href={project.href}
-              className={homeStyles.workCta}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Project →
-            </a>
-          ) : (
-            <Link href={project.href} className={homeStyles.workCta}>
-              View Project →
-            </Link>
-          )
+          <Link href={project.href} className={homeStyles.workCta}>
+            {copy.cta} →
+          </Link>
         ) : null}
       </div>
 
-      <div className={styles.projectMediaGrid} data-project={project.slug}>
-        {project.media.map((item) => (
-          <ProjectMediaCard
-            key={`${project.slug}-${item.label}`}
-            item={item}
-            href={project.href}
-            ariaLabel={`${project.campaignTitle}: ${item.label}`}
-          />
-        ))}
-      </div>
+      {project.href ? (
+        <Link
+          href={project.href}
+          className={homeStyles.homeProjectMediaLink}
+          aria-label={`${copy.title}: ${copy.cta}`}
+        >
+          {mediaGrid}
+        </Link>
+      ) : (
+        mediaGrid
+      )}
     </article>
   );
 }
@@ -167,44 +216,62 @@ export function HomeWorkGrid() {
       project,
     ]),
   );
+  const copyIndex = new Map(homeFeaturedWork.map((item) => [item.slug, item]));
 
   const projects = homeSelectedWorkSlugs
-    .map((slug) => projectIndex.get(slug))
-    .filter((project): project is FeaturedWorkProject => project != null);
+    .map((slug) => {
+      const project = projectIndex.get(slug);
+      const copy = copyIndex.get(slug);
+      if (!project || !copy) return null;
+      if (project.slug === "caidens-courage") {
+        return { project: { ...project, media: homeCaidenMedia }, copy };
+      }
+      if (project.slug === "genius-sports") {
+        const [primary, ...rest] = project.media;
+        if (!primary) return { project, copy };
+        return {
+          project: {
+            ...project,
+            media: [
+              {
+                ...primary,
+                image: undefined,
+                video: "/videos/GIQ-Machine-Learning.webm",
+                poster:
+                  "/images/Selected%20Works/GeniusSports/GIQ-Machine-Learning-poster.webp",
+                objectFit: "cover" as const,
+                objectPosition: "center center",
+              },
+              ...rest,
+            ],
+          },
+          copy,
+        };
+      }
+      return { project, copy };
+    })
+    .filter(
+      (
+        item,
+      ): item is {
+        project: FeaturedWorkProject;
+        copy: (typeof homeFeaturedWork)[number];
+      } => item != null,
+    );
 
   return (
-    <div className={`${styles.workSection} ${styles.workSectionLight} ${homeStyles.visualWork}`}>
+    <div
+      className={`${styles.workSection} ${styles.workSectionLight} ${homeStyles.visualWork} ${homeStyles.homeSelectedWork}`}
+    >
       <div className={styles.workInner}>
         <div className={styles.featuredStack}>
-          {projects.map((project) => (
-            <VisualProjectBlock key={project.slug} project={project} />
+          {projects.map(({ project, copy }) => (
+            <VisualProjectBlock
+              key={project.slug}
+              project={project}
+              copy={copy}
+            />
           ))}
-
-          <article className={homeStyles.visualProject}>
-            <div className={homeStyles.visualProjectHead}>
-              <p className={homeStyles.workCategory}>
-                Producer • Content Strategy • Programming
-              </p>
-              <h3 className={homeStyles.visualProjectTitle}>Film / Production</h3>
-              <Link href="/content-strategy" className={homeStyles.workCta}>
-                View Project →
-              </Link>
-            </div>
-
-            <div className={homeStyles.filmGrid}>
-              {entertainmentMediaProjects.map((item) => (
-                <Link
-                  key={item.slug}
-                  href="/content-strategy"
-                  className={homeStyles.filmCard}
-                  aria-label={`${item.title}: ${item.description}`}
-                >
-                  <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
-                  <span className={homeStyles.filmCardTitle}>{item.title}</span>
-                </Link>
-              ))}
-            </div>
-          </article>
         </div>
       </div>
     </div>

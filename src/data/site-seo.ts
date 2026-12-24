@@ -61,13 +61,19 @@ export const SITEMAP_PATHS = [
   "/product",
   "/content-strategy",
   "/books-and-products",
+  "/articles",
   "/not-work",
+  "/portfolio/usbank",
   "/work/caidens-courage",
   "/work/montagecms",
   "/work/hbcugo",
   "/work/genius-sports",
   "/work/amira-learning",
   "/work/state-farm",
+  "/work/state-farm-collection",
+  "/work/state-farm-architecture",
+  "/work/state-farm-claims",
+  "/work/mystatefarm",
 ] as const;
 
 export function absoluteUrl(path = "/"): string {

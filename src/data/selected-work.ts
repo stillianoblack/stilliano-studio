@@ -25,6 +25,10 @@ export type ProjectMediaItem = {
   cardBackground?: string;
   /** Flex-center media inside the card (for video panels). */
   centerMedia?: boolean;
+  /** Play muted video only while the card is visible. */
+  playWhenVisible?: boolean;
+  /** Static image used for reduced motion, load failure, or review. */
+  fallbackImage?: string;
 };
 
 export type FeaturedWorkProject = {
@@ -49,6 +53,48 @@ export type CompactWorkProject = {
 };
 
 export const featuredWorkProjects: FeaturedWorkProject[] = [
+  {
+    slug: "us-bank",
+    kicker: "BANKING / ENTERPRISE TRANSFORMATION",
+    campaignTitle: "U.S. Bank",
+    headline: "Leading design through an enterprise banking transformation.",
+    description:
+      "Led six design team members focused on business banking experiences and supporting the strategic integration of State Farm banking services into U.S. Bank.",
+    metrics: [
+      "DESIGN LEADERSHIP",
+      "PEOPLE MANAGEMENT",
+      "BUSINESS BANKING",
+    ],
+    href: "/portfolio/usbank",
+    caseStudyCta: "View Case Study",
+    media: [
+      {
+        label: "Co-branded U.S. Bank and State Farm business banking experience",
+        image: "/images/Selected%20Works/USBank/usbank_thumbnail_hero_3x.webp",
+        wide: true,
+        aspectRatio: "7491 / 2643",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "U.S. Bank Business Center Payments Room",
+        image: "/images/Selected%20Works/USBank/usbank_ui_2_screen_thumbnail.webp",
+        aspectRatio: "3228 / 2634",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "U.S. Bank business banking prototype",
+        image: "/images/Selected%20Works/USBank/usbank_ui_3_screen_thumbnail.webp",
+        aspectRatio: "3228 / 2634",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+    ],
+  },
   {
     slug: "montagecms",
     kicker: "ZERO-TO-ONE STREAMING PLATFORM",
@@ -153,6 +199,97 @@ export const featuredWorkProjects: FeaturedWorkProject[] = [
     ],
   },
   {
+    slug: "state-farm-claims",
+    kicker: "INSURANCE / CLAIMS EXPERIENCE",
+    campaignTitle: "State Farm Claims",
+    headline:
+      "Transforming a fragmented claims experience into a unified customer journey.",
+    description:
+      "Led the redesign of State Farm’s digital claims experience, defining experience strategy, information architecture, and customer workflows that connected fragmented touchpoints into a unified self-service journey.",
+    metrics: [
+      "EXPERIENCE ARCHITECTURE",
+      "DESIGN LEADERSHIP",
+      "INFORMATION ARCHITECTURE",
+    ],
+    href: "/work/state-farm-claims",
+    caseStudyCta: "View Case Study",
+    media: [
+      {
+        label: "State Farm Claims desktop and mobile landing experience",
+        image:
+          "/images/Selected%20Works/StateFarm/Claims/Hero_Thumbnail_state-farm-claims-full-page.webp",
+        wide: true,
+        aspectRatio: "9988 / 3512",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "State Farm claims categories and self-service tools",
+        image:
+          "/images/Selected%20Works/StateFarm/Claims/sf_thumbail_claims_bottom_left_3x.webp",
+        aspectRatio: "2874 / 2274",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "State Farm auto claims customer moment",
+        image:
+          "/images/Selected%20Works/StateFarm/Claims/sf_thumbail_claims_bottom_right_3x.webp",
+        aspectRatio: "4368 / 3512",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+    ],
+  },
+  {
+    slug: "mystatefarm",
+    kicker: "INSURANCE / AUTHENTICATED PORTAL",
+    campaignTitle: "MyStateFarm",
+    headline: "Leading the transformation of an enterprise customer portal.",
+    description:
+      "Led the redesign and information architecture of State Farm’s authenticated desktop customer portal, addressing navigation, product discovery, account management, and complex self-service workflows.",
+    metrics: [
+      "EXPERIENCE ARCHITECTURE",
+      "DESIGN LEADERSHIP",
+      "INFORMATION ARCHITECTURE",
+    ],
+    href: "/work/mystatefarm",
+    caseStudyCta: "View Case Study",
+    media: [
+      {
+        label: "MyStateFarm account portal redesign and architecture",
+        image:
+          "/images/Selected%20Works/StateFarm/MyStatefarm/Thumbnails_MyAccount_state-farm-hero.webp",
+        wide: true,
+        aspectRatio: "9988 / 3524",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "MyStateFarm reusable widgets and tiles",
+        image:
+          "/images/Selected%20Works/StateFarm/MyStatefarm/Thumbnail_MyAccount_state-farm-architecture-map.webp",
+        aspectRatio: "1280 / 1317",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+      {
+        label: "MyStateFarm mobile account experience",
+        image:
+          "/images/Selected%20Works/StateFarm/MyStatefarm/Thumbnail_state-farm-Mystatefarm-mobile.webp",
+        aspectRatio: "4304 / 3512",
+        objectFit: "cover",
+        objectPosition: "center center",
+        cardBackground: "#e8eaef",
+      },
+    ],
+  },
+  {
     slug: "hbcugo",
     kicker: "STREAMING / SPORTS / CULTURE",
     campaignTitle: "HBCU GO",
@@ -183,6 +320,8 @@ export const featuredWorkProjects: FeaturedWorkProject[] = [
           year: "2023",
         },
         video: "/videos/HBCUgomaster.mp4",
+        poster: "/videos/hbcugo-platform-poster.webp",
+        fallbackImage: "/videos/hbcugo-platform-poster.webp",
         aspectRatio: "853 / 878",
         cardBackground: "#1B1F27",
         centerMedia: true,
@@ -261,7 +400,7 @@ export const featuredWorkProjects: FeaturedWorkProject[] = [
     campaignTitle: "Genius Sports",
     headline: "Building a connected platform for modern fan engagement.",
     description:
-      "As Principal Product Designer, I led audience engagement and growth strategy across Genius Sports' fan-engagement platform — including Genius Reels, configurable B2B engagement widgets, and partner-facing product experiences — translating fan behavior insights into scalable growth outcomes. Partnering across Product, Engineering, and Marketing, this work increased fan engagement 50% and improved partner adoption 20%. I also created a Lean Design Framework that brought customers directly into discovery, validation, and beta development.",
+      "As Principal Product Designer, I led audience engagement and growth strategy across Genius Sports' fan-engagement platform — including Genius Reels, configurable B2B engagement widgets, and partner-facing product experiences — translating fan behavior insights into scalable product direction. I also created a Lean Design Framework that brought customers directly into discovery, validation, and beta development.",
     metrics: [
       "PRINCIPAL PRODUCT DESIGN",
       "CREATIVE TECHNOLOGIST",

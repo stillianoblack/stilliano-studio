@@ -5,7 +5,7 @@ import Link from "next/link";
 import homeStyles from "./home-editorial.module.css";
 
 const VIDEO = "/images/Selected%20Works/FoxSports/logo_intro03_FoxOne.mp4";
-const POSTER = "/images/Selected%20Works/FoxSports/logo_intro03_FoxOne-poster.jpg";
+const POSTER = "/images/Selected%20Works/FoxSports/logo_intro03_FoxOne-poster.webp";
 
 function LockIcon() {
   return (

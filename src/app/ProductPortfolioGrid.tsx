@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import {
   featuredWorkProjects,
   interactiveMediaProjects,
@@ -16,19 +17,27 @@ import homeStyles from "./home-editorial.module.css";
 /** Product portfolio order — visual grids only (role + title + media). */
 export const productPortfolioSlugs = [
   "genius-sports",
+  "state-farm-architecture",
   "hbcugo",
   "caidens-courage",
-  "local-now",
+  "mystatefarm",
+  "state-farm-claims",
   "amira-learning",
+  "us-bank",
   "montagecms",
+  "local-now",
 ] as const;
 
 const productCategories: Record<string, string> = {
+  "us-bank": "Manager, Product Design II",
   "genius-sports": "Principal Product Designer",
+  "state-farm-architecture": "Information Architecture, UX Strategy, Service Design",
   hbcugo: "Head of Product, Design & Content",
-  "caidens-courage": "Director, Creative Technology",
-  "local-now": "Product Design Lead",
-  "amira-learning": "Interactive Creative Director",
+  "state-farm-claims": "Experience Architect & Design Team Lead",
+  mystatefarm: "Experience Architect & Design Team Lead",
+  "caidens-courage": "Product & Design Lead, Creative Technologist",
+  "local-now": "Product Lead, Roku",
+  "amira-learning": "UX Product Design Leader",
   montagecms: "Head of Product & Design",
 };
 
@@ -57,6 +66,80 @@ const caidenPortfolioMedia: ProjectMediaItem[] = [
 
 function isExternalHref(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");
+}
+
+function PortfolioProjectVideo({
+  item,
+  mediaStyle,
+}: {
+  item: ProjectMediaItem;
+  mediaStyle?: React.CSSProperties;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const fallback = item.fallbackImage ?? item.poster ?? item.image;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduceMotion || failed) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          video.muted = true;
+          void video.play().catch(() => setFailed(true));
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.35, 0.7] },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [failed, reduceMotion]);
+
+  if ((reduceMotion || failed) && fallback) {
+    return (
+      <img
+        className={styles.projectMediaImage}
+        src={fallback}
+        alt={item.label}
+        style={mediaStyle}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={videoRef}
+      className={styles.projectVideo}
+      src={item.video}
+      poster={item.poster}
+      style={mediaStyle}
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-label={item.label}
+      onError={() => setFailed(true)}
+    >
+      {item.video?.endsWith(".mov") ? (
+        <source src={item.video} type="video/quicktime" />
+      ) : null}
+    </video>
+  );
 }
 
 function ProjectMediaCard({
@@ -95,21 +178,10 @@ function ProjectMediaCard({
   };
 
   const media = item.video ? (
-    <video
-      className={styles.projectVideo}
-      src={item.video}
-      poster={item.poster}
-      style={hasMediaStyle ? mediaStyle : undefined}
-      autoPlay
-      loop
-      muted
-      playsInline
-      aria-label={item.label}
-    >
-      {item.video.endsWith(".mov") ? (
-        <source src={item.video} type="video/quicktime" />
-      ) : null}
-    </video>
+    <PortfolioProjectVideo
+      item={item}
+      mediaStyle={hasMediaStyle ? mediaStyle : undefined}
+    />
   ) : (
     <img
       className={styles.projectMediaImage}
@@ -233,7 +305,7 @@ export function ProductPortfolioGrid() {
           image: undefined,
           video: "/videos/GIQ-Machine-Learning.webm",
           poster:
-            "/images/Selected%20Works/GeniusSports/GIQ-Machine-Learning-poster.jpg",
+            "/images/Selected%20Works/GeniusSports/GIQ-Machine-Learning-poster.webp",
           objectFit: "cover",
           objectPosition: "center center",
         };
@@ -257,24 +329,26 @@ export function ProductPortfolioGrid() {
               : [block],
           )}
 
-          <article className={homeStyles.visualProject}>
-            <div className={homeStyles.visualProjectHead}>
-              <p className={homeStyles.workCategory}>Interactive Media</p>
-              <h2 className={homeStyles.visualProjectTitle}>Platform Experiences</h2>
-            </div>
-            <div className={homeStyles.filmGrid}>
-              {interactiveMediaProjects.map((item) => (
-                <div key={item.slug} className={homeStyles.filmCard}>
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ))}
-            </div>
-          </article>
+          {projectVisibility.platformExperiences ? (
+            <article className={homeStyles.visualProject}>
+              <div className={homeStyles.visualProjectHead}>
+                <p className={homeStyles.workCategory}>Interactive Media</p>
+                <h2 className={homeStyles.visualProjectTitle}>Platform Experiences</h2>
+              </div>
+              <div className={homeStyles.filmGrid}>
+                {interactiveMediaProjects.map((item) => (
+                  <div key={item.slug} className={homeStyles.filmCard}>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ))}
+              </div>
+            </article>
+          ) : null}
         </div>
       </div>
     </div>

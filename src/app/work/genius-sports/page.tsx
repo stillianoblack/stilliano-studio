@@ -45,7 +45,7 @@ export default function GeniusSportsCaseStudyPage() {
           <div className="case-hero-overlay" aria-hidden />
           <div className="case-hero-pattern" aria-hidden />
           <div className={`${styles.inner} case-hero-content`}>
-            <p className="case-hero-eyebrow">PRINCIPAL PRODUCT DESIGN &amp; GROWTH STRATEGIST</p>
+            <p className="case-hero-eyebrow">PRINCIPAL PRODUCT DESIGNER</p>
             <h1 className="case-hero-title display-heading display-heading-xl">
               Genius Sports
             </h1>
@@ -133,9 +133,8 @@ export default function GeniusSportsCaseStudyPage() {
                 and growth strategy across Genius Sports&apos; fan-engagement platform —
                 including Genius Reels, configurable B2B engagement widgets, and
                 partner-facing product experiences — translating fan behavior insights into
-                scalable growth outcomes. Partnering across Product, Engineering, and
-                Marketing, this work increased fan engagement 50% and improved partner
-                adoption 20%. I also created a Lean Design Framework that brought customers
+                scalable product direction. Partnering across Product, Engineering, and
+                Marketing, I also created a Lean Design Framework that brought customers
                 directly into discovery, validation, and beta development.
               </p>
               <p className="case-section-lead case-section-lead--muted">

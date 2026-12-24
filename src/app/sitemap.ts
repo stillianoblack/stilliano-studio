@@ -8,6 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(path),
     lastModified,
     changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : path.startsWith("/work/") ? 0.7 : 0.8,
+    priority:
+      path === "/"
+        ? 1
+        : path.startsWith("/work/") || path.startsWith("/portfolio/")
+          ? 0.7
+          : 0.8,
   }));
 }

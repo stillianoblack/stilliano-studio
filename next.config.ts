@@ -71,6 +71,21 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/work/us-bank",
+        destination: "/portfolio/usbank",
+        permanent: true,
+      },
+      {
+        source: "/work/usbank",
+        destination: "/portfolio/usbank",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/us-bank",
+        destination: "/portfolio/usbank",
+        permanent: true,
+      },
+      {
         source: "/work/fox-one",
         destination: "/product",
         permanent: false,
@@ -93,6 +108,11 @@ const nextConfig: NextConfig = {
       {
         source: "/how-i-lead",
         destination: "/about",
+        permanent: true,
+      },
+      {
+        source: "/projects/state-farm-architecture",
+        destination: "/work/state-farm-architecture",
         permanent: true,
       },
     ];

@@ -6,9 +6,8 @@ import { usePathname } from "next/navigation";
 import styles from "./page.module.css";
 
 const navLinks: Array<{ href: string; label: string; cta?: boolean }> = [
-  { href: "/", label: "Home" },
   { href: "/product", label: "Portfolio" },
-  { href: "/books-and-products", label: "Books & Products" },
+  { href: "/articles", label: "Articles" },
   { href: "/about", label: "About" },
 ];
 
@@ -21,8 +20,10 @@ export function SiteHeader() {
     pathname === "/product" ||
     pathname === "/content-strategy" ||
     pathname === "/books-and-products" ||
+    pathname === "/articles" ||
     pathname === "/about" ||
-    pathname.startsWith("/work/");
+    pathname.startsWith("/work/") ||
+    pathname.startsWith("/portfolio/");
   const [navElevated, setNavElevated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);

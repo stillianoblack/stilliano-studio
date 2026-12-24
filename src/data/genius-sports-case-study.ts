@@ -21,7 +21,7 @@ export const geniusSportsImages = {
   research: `${base}/genius-sports-research.webp`,
   experimentSocial: `${base}/genius-sports-experiment-social.webp`,
   experimentVelocity: `${base}/genius-sports-experiment-velocity.webp`,
-  machineLearningPoster: `${base}/GIQ-Machine-Learning-poster.jpg`,
+  machineLearningPoster: `${base}/GIQ-Machine-Learning-poster.webp`,
 } as const;
 
 export const geniusSportsVideos = {

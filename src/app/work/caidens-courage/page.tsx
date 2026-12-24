@@ -2,1907 +2,912 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildPageMetadata } from "@/data/site-seo";
 import { CaseCinematicVideo } from "../../CaseCinematicVideo";
+import { CaseStudyImpactMetrics } from "@/app/CaseStudyImpactMetrics";
 import { ExecutiveSummary } from "@/app/ExecutiveSummary";
+import {
+  CaseStudyExpandableFigure,
+  CaseStudyLightboxProvider,
+} from "@/app/CaseStudyImageLightbox";
 import { B4Guide } from "./B4Guide";
-import visual from "./b4-guide.module.css";
+import { CaidenEcosystemDiagram } from "./CaidenEcosystemDiagram";
+import visual from "./caiden-case.module.css";
 import styles from "../../page.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Caiden's Courage",
   description:
-    "A story-driven product and interactive learning platform by author and illustrator Tarus D. Stills.",
+    "A 0-to-1 product design and education technology case study for Caiden's Courage, connecting a graphic novel with a digital learning platform for children, families and educators.",
   path: "/work/caidens-courage",
 });
 
-const OVERVIEW_IMAGE =
-  "/images/Selected%20Works/caidencourage/portfolio-mobile-focus-flame-lab-caiden%20copy.webp";
+const HERO_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup.webp";
 const OPPORTUNITY_IMAGE =
   "/images/Selected%20Works/caidencourage/images/The%20Opportunity_kid_Courage.webp";
-const PLATFORM_IMAGE_1 =
+const HANDHELD_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup_hand.webp";
+const FRAMEWORK_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/B-4%20units_Interaction/focusflame_diagram.webp";
+const COLLAGE_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp";
+const BOOK_IMAGE = "/images/Portfolio%20Cards/Caidenscourage/CaidenBook.webp";
+const STUDENT_ADVENTURE_IMAGE =
   "/images/Selected%20Works/caidencourage/images/Chooseyournextadventure.webp";
-const PLATFORM_IMAGE_2 =
+const STUDENT_PHONES_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Device%20Mockups/PhoneScreens_CC-web.webp";
+const STUDENT_PLATFORM_IMAGE =
+  "/images/Portfolio%20Cards/Caidenscourage/InteractivePlatform.webp";
+const FAMILY_DASHBOARD_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Device%20Mockups/1_dashboard_ui.webp";
+const FAMILY_PROGRESS_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Device%20Mockups/2_progress_insight_ui.webp";
+const FACILITATOR_DASHBOARD_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp";
+const FACILITATOR_ROSTER_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action_1.webp";
+const B4_SHEET_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/B-4herosheet%20copy.webp";
+const BRAND_SYSTEM_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/Caiden_brandsystem.webp";
+const BRAND_CARDS_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Brand%20System/Caiden_brandsystem_cards-web.webp";
+const PACKAGING_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/packaging/packaging_hero.webp";
+const COURAGE_BOXES_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/courageboxes.webp";
+const COMIC_CON_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/Realworld/ComicCon_grid.webp";
+const COMMERCE_IMAGE =
+  "/images/Selected%20Works/caidencourage/images/Marketing_Branding/websample_landing-web.webp";
+const PILOT_IMAGE =
   "/images/Selected%20Works/caidencourage/images/Testcampcourage.webp";
-
-type ParticipationSlide = {
-  src: string;
-  ariaLabel: string;
-  meta: string;
-  label: string;
-};
-
-const participationSlides: ParticipationSlide[] = [
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Slide1.mp4",
-    ariaLabel: "Caiden's Courage participation system — slide 01",
-    meta: "Slide 01",
-    label: "Story Moment",
-  },
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Slide4.mp4",
-    ariaLabel: "Caiden's Courage participation system — slide 04",
-    meta: "Slide 02",
-    label: "Brave Mind Mission",
-  },
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Slide5.mp4",
-    ariaLabel: "Caiden's Courage participation system — slide 05",
-    meta: "Slide 03",
-    label: "Focus Training",
-  },
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Slide6.mp4",
-    ariaLabel: "Caiden's Courage participation system — slide 06",
-    meta: "Slide 04",
-    label: "Emotional Reset",
-  },
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Slide7.mp4",
-    ariaLabel: "Caiden's Courage participation system — slide 07",
-    meta: "Slide 05",
-    label: "Community Activation",
-  },
-];
-const VISUAL_CREATIVE_DIRECTION =
-  "/images/Selected%20Works/caidencourage/images/Visual_Creative_Direction.webp";
-const FLAME_BRAND =
-  "/images/Portfolio%20Cards/Caidenscourage/Caiden%27sCourageFlame_Page1.webp";
-const ECOSYSTEM_SITEMAP =
-  "/images/Selected%20Works/caidencourage/images/ecosystems_maps/caidencourage_sitemap.webp";
-const ECOSYSTEM_BRAND_ARCH =
-  "/images/Selected%20Works/caidencourage/images/ecosystems_maps/brandarchitecture.webp";
-const ECOSYSTEM_JOURNEY =
-  "/images/Selected%20Works/caidencourage/images/ecosystems_maps/customerjourney.webp";
-const ECOSYSTEM_PRODUCT =
-  "/images/Selected%20Works/caidencourage/images/ecosystems_maps/productmockups.webp";
-
-type EcosystemMap = {
-  src: string;
-  alt: string;
-  meta: string;
-  descriptor: string;
-};
-
-const ecosystemMaps: EcosystemMap[] = [
-  {
-    src: ECOSYSTEM_SITEMAP,
-    alt: "Caiden's Courage sitemap — information architecture connecting story, SEL, interactive, community, and licensing pillars",
-    meta: "Information Architecture",
-    descriptor: "Sitemap",
-  },
-  {
-    src: ECOSYSTEM_BRAND_ARCH,
-    alt: "Caiden's Courage brand architecture — identity, voice, and franchise system mapping",
-    meta: "Brand Architecture",
-    descriptor: "Identity System",
-  },
-  {
-    src: ECOSYSTEM_JOURNEY,
-    alt: "Caiden's Courage customer journey — the path from discovery through participation and advocacy",
-    meta: "Customer Journey",
-    descriptor: "Experience Flow",
-  },
-  {
-    src: ECOSYSTEM_PRODUCT,
-    alt: "Caiden's Courage product mockups — interactive platform system across surfaces",
-    meta: "Product Mockups",
-    descriptor: "Platform System",
-  },
-];
-
-const courageEcosystemBullets = [
-  "Storytelling creates emotional connection.",
-  "Community transforms connection into participation.",
-  "Social sharing expands discovery.",
-  "Schools establish trust and recurring engagement.",
-  "Interactive experiences deepen retention.",
-];
 const INTERACTIVE_VIDEO =
   "/images/Selected%20Works/caidencourage/Videos/CaidensCourageInteractiveGame_2.mp4";
-const BRANDING_BANNER =
-  "/images/Selected%20Works/caidencourage/images/Caidenscourage_branding_banner_desktop.webp";
-const CONTENT_ENGINE_IMAGE =
-  "/images/Selected%20Works/caidencourage/images/0Cross-PlatformContentEngine_caidencourage_%20copy.webp";
-const MERCH_MOCKUP =
-  "/images/Selected%20Works/caidencourage/images/mockup_caidencourage.webp";
-const COMMUNITY_STRATEGY_IMAGE =
-  "/images/Selected%20Works/caidencourage/images/Communitystrategy.webp";
 
-const transformationLoopCards = [
-  {
-    eyebrow: "Discover",
-    src: "/images/Selected%20Works/caidencourage/images/Transformation%20Loop/Awareness_Caiden_crowd.webp",
-    alt: "Caiden's Courage — awareness and emotional recognition among kids",
-    captionKeyword: "Awareness",
-    captionBody: "Kids recognize their emotions, challenges, and strengths.",
-  },
-  {
-    eyebrow: "Practice",
-    src: "/images/Selected%20Works/caidencourage/images/Transformation%20Loop/practice_Caiden_SEL.webp",
-    alt: "Caiden's Courage — SEL practice and focus training",
-    captionKeyword: "Action",
-    captionBody:
-      "Kids practice focus, emotional regulation, courage, and self-awareness.",
-  },
-  {
-    eyebrow: "Transform",
-    src: "/images/Selected%20Works/caidencourage/images/Transformation%20Loop/transform_genesis.webp",
-    alt: "Caiden's Courage — transformation and confidence building",
-    captionKeyword: "Growth",
-    captionBody:
-      "Kids build confidence, resilience, and leadership through repetition.",
-  },
-] as const;
+const FAMILY_SCREEN_SIZE = { width: 5148, height: 2982 } as const;
 
-const ecosystemLoopColumns = [
+const productFacts = [
   {
-    label: "Discover",
-    items: ["Story World", "Comic Books", "Characters", "SEL Reflection"],
+    value: "132",
+    label: "Pages in the original graphic novel",
+    detail: "The original illustrated graphic novel is 132 pages.",
   },
   {
-    label: "Practice",
-    items: [
-      "Interactive Missions",
-      "Focus Flame Lab",
-      "B-4 Coaching",
-      "Brave Challenges",
-    ],
+    value: "3",
+    label: "Core learning audiences",
+    detail: "The product is designed for children, families and educators.",
   },
   {
-    label: "Apply",
-    items: [
-      "Classroom Activities",
-      "Camp Courage",
-      "Family Discussions",
-      "Real-Life Actions",
-    ],
-  },
-  {
-    label: "Grow",
-    items: ["Confidence", "Focus", "Emotional Regulation", "Leadership"],
-  },
-  {
-    label: "Share",
-    items: ["Student Artwork", "Challenges", "Community Stories", "Parent Wins"],
-  },
-  {
-    label: "Belong",
-    items: ["Brave Minds Community", "School Programs", "Clubs", "Events"],
-  },
-] as const;
-
-type EditorialVideo = {
-  src: string;
-  ariaLabel: string;
-  meta: string;
-  quote: string;
-  caption: string;
-  stagger?: 1 | 2 | 3;
-};
-
-const editorialVideos: EditorialVideo[] = [
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Fearless.mp4",
-    ariaLabel: "Caiden's Courage Fearless story reel",
-    meta: "Story Reel 01",
-    quote: "When focus fades, courage answers.",
-    caption: "Story Reel · Fearless",
-  },
-  {
-    src: "/images/Selected%20Works/caidencourage/Videos/Tap_in.mp4",
-    ariaLabel: "Caiden's Courage Tap In story reel",
-    meta: "Story Reel 02",
-    quote: "Tap in. Light up. Begin.",
-    caption: "Story Reel · Tap In",
-    stagger: 2,
-  },
-];
-
-const editorialPoints = [
-  "Cinematic Storytelling",
-  "SEL Worldbuilding",
-  "Interactive Engagement",
-  "Franchise Architecture",
-  "Audience Participation",
-];
-
-const opportunityCards = [
-  {
-    title: "Parents + Educators",
-    body:
-      "Parents want meaningful media and emotional tools for positive screen time. Educators want engagement-first SEL support that feels culturally relevant — not clinical.",
-  },
-  {
-    title: "Students",
-    body:
-      "Kids are searching for identity, belonging, immersive worlds, and characters that feel emotionally relatable — not lectures or instructional content.",
-  },
-];
-
-type PlatformVisual = {
-  src: string;
-  alt: string;
-  meta: string;
-  descriptor: string;
-};
-
-const platformPillars = [
-  "Brave Mind Missions",
-  "Emotional Reset Challenges",
-  "Interactive Focus Training",
-  "Parent & Teacher Participation",
-  "Student Storytelling Ecosystem",
-];
-
-const platformVisuals: PlatformVisual[] = [
-  {
-    src: PLATFORM_IMAGE_1,
-    alt: "Caiden's Courage interactive choose-your-next-adventure platform interface",
-    meta: "Interactive SEL Platform",
-    descriptor: "Choose Your Next Adventure",
-  },
-  {
-    src: PLATFORM_IMAGE_2,
-    alt: "Caiden's Courage Camp Courage classroom and community system preview",
-    meta: "Classroom + Community System",
-    descriptor: "Camp Courage",
-  },
-];
-
-const ecosystemFlow = [
-  { label: "Story", body: "Narrative IP and worldbuilding." },
-  { label: "SEL", body: "Emotional regulation, identity, courage." },
-  { label: "Interactive", body: "Decision-based engagement and play." },
-  { label: "Community", body: "Participation, contribution, belonging." },
-  { label: "Licensing", body: "Publishing, animation, merchandise, education." },
-];
-
-const audienceSegments = [
-  {
-    title: "Students",
-    body:
-      "Need identity, belonging, confidence, and characters that feel emotionally relatable.",
-  },
-  {
-    title: "Parents",
-    body:
-      "Need meaningful media that supports emotional growth without feeling clinical or instructional.",
-  },
-  {
-    title: "Educators",
-    body:
-      "Need engagement-first SEL tools that feel culturally current and easy to activate.",
-  },
-];
-
-const experienceCards = [
-  {
-    title: "Interactive SEL Moments",
-    body:
-      "Story-driven beats that turn emotional learning into participation rather than instruction.",
-  },
-  {
-    title: "Emotional Decision-Making",
-    body:
-      "Choice-based mechanics that practice focus, courage, and emotional regulation.",
-  },
-  {
-    title: "Badge + Progression Systems",
-    body:
-      "Lightweight progression that rewards growth, reflection, and consistency.",
-  },
-  {
-    title: "Classroom Activities",
-    body:
-      "Printable and digital prompts designed for educator activation in minutes.",
-  },
-  {
-    title: "Camp Courage Concepts",
-    body:
-      "Future-ready experiential and program-based extensions of the IP.",
-  },
-  {
-    title: "Digital Mini Experiences",
-    body:
-      "Bite-sized interactive moments that extend the world beyond the page.",
-  },
-];
-
-const contentPillars = [
-  "Brave Mind Tips",
-  "Character Lore Drops",
-  "Emotional Reset Moments",
-  "Student Spotlights",
-  "Parent Testimonials",
-  "Micro-Stories",
-  "Interactive Challenges",
-  "Classroom Prompts",
-];
-
-type CampaignEngineNode = {
-  title: string;
-  description: string;
-};
-
-type ActivationQuarter = {
-  quarter: string;
-  title: string;
-  microLabel: string;
-  focus: string;
-  tags: string[];
-};
-
-const campaignEngineNodes: CampaignEngineNode[] = [
-  {
-    title: "Story",
-    description: "Narrative moments introduce the emotional world.",
-  },
-  {
-    title: "Social",
-    description: "Short-form content turns story into daily engagement.",
-  },
-  {
-    title: "Community",
-    description:
-      "Students, parents, and educators contribute artwork, wins, and reflections.",
-  },
-  {
-    title: "Interactive",
-    description: "Missions and SEL mechanics turn attention into action.",
-  },
-  {
-    title: "Merch",
-    description: "Campaign language becomes wearable identity.",
-  },
-  {
-    title: "Licensing",
-    description:
-      "The world expands into publishing, animation, education, and experiences.",
-  },
-];
-
-const getCampaignNode = (title: string) =>
-  campaignEngineNodes.find((node) => node.title === title)!;
-
-function CampaignMapNode({
-  title,
-  className = "",
-}: {
-  title: string;
-  className?: string;
-}) {
-  const node = getCampaignNode(title);
-  return (
-    <div className={`campaign-map-node ${className}`.trim()}>
-      <h4 className="campaign-map-node-title">{node.title}</h4>
-      <p className="campaign-map-node-description">{node.description}</p>
-    </div>
-  );
-}
-
-const activationCadence: ActivationQuarter[] = [
-  {
-    quarter: "Q1",
-    title: "AWARENESS",
-    microLabel: "DISCOVERY",
-    focus: "Introduce the world, characters, and emotional premise.",
-    tags: [
-      "HERO STORY REELS",
-      "CHARACTER INTRODUCTIONS",
-      "PARENT EMOTIONAL HOOKS",
-    ],
-  },
-  {
-    quarter: "Q2",
-    title: "PARTICIPATION",
-    microLabel: "ENGAGEMENT",
-    focus: "Invite kids and classrooms into the ecosystem.",
-    tags: [
-      "BRAVE MIND CHALLENGES",
-      "STUDENT ARTWORK PROMPTS",
-      "FOCUS REFLECTION MOMENTS",
-    ],
-  },
-  {
-    quarter: "Q3",
-    title: "IMMERSION",
-    microLabel: "IMMERSION",
-    focus: "Extend the IP through interactive and educational experiences.",
-    tags: [
-      "CAMP COURAGE MISSIONS",
-      "SEL MINI EXPERIENCES",
-      "READING + FOCUS ACTIVITIES",
-    ],
-  },
-  {
-    quarter: "Q4",
-    title: "RETENTION",
-    microLabel: "RETENTION",
-    focus:
-      "Transform engagement into rituals, community, and repeat participation.",
-    tags: [
-      "STUDENT SPOTLIGHTS",
-      "COMMUNITY SUBMISSIONS",
-      "SEASONAL MERCH DROPS",
-    ],
-  },
-];
-
-const campaignChips = [
-  "Social storytelling",
-  "Student challenges",
-  "School participation",
-  "Emotional reflection",
-  "Community submissions",
-  "Immersive missions",
-  "Merchandise",
-  "Experiential activations",
-];
-
-const visualPillars = [
-  "Cinematic Storytelling",
-  "Anime-Inspired Framing",
-  "Emotional Realism",
-  "Ember Glow Effects",
-  "Premium Youth Branding",
-  "Stylized Environmental Storytelling",
-];
-
-const sloganChips = [
-  "Focus Is Your Flame.",
-  "Built for Brave Minds.",
-  "Protect Your Flame.",
-  "Different Minds. Powerful Kids.",
-];
-
-const howItWasBuiltStack = [
-  "React",
-  "TypeScript",
-  "Supabase",
-  "SQL",
-  "APIs",
-  "AI-Assisted Prototyping",
-] as const;
-
-const roleGroups = [
-  {
-    label: "Product",
-    tags: ["Product Vision", "Product Strategy", "Platform Architecture"],
-  },
-  {
-    label: "Experience",
-    tags: ["UX Architecture", "Interaction Systems", "Multi-User Journeys"],
-  },
-  {
-    label: "Technology",
-    tags: [
-      "React / TypeScript",
-      "Supabase / SQL",
-      "APIs",
-      "AI-Assisted Prototyping",
-    ],
-  },
-  {
-    label: "Creative",
-    tags: [
-      "Creative Direction",
-      "Interactive Storytelling",
-      "Animation + Game Systems",
-    ],
-  },
-  {
-    label: "Delivery",
-    tags: [
-      "Rapid Prototyping",
-      "Analytics + Iteration",
-      "Pilot Implementation",
-    ],
-  },
-] as const;
-
-const outcomeCards = [
-  {
-    category: "Product",
-    title: "Working Platform Shipped",
-    body:
-      "Built and launched a connected interactive experience spanning students, educators, content, progression, rewards, and supporting tools.",
-  },
-  {
-    category: "System",
-    title: "One Connected Product Ecosystem",
-    body:
-      "Connected story, missions, progression, rewards, educator workflows, and reporting into a shared system rather than isolated experiences.",
-  },
-  {
-    category: "Technology",
-    title: "From Static Design to Working Software",
-    body:
-      "Moved product ideas into React/TypeScript prototypes supported by Supabase, SQL, APIs, and AI-assisted development.",
-  },
-  {
-    category: "Validation",
-    title: "Prototype to Real Users",
-    body:
-      "Deployed the experience in a live Summer 2026 pilot with real learners and educators.",
-  },
-  {
-    category: "Creative",
-    title: "One World Across Multiple Surfaces",
-    body:
-      "Extended the narrative system across publishing, interactive experiences, games, animation development, and education.",
+    value: "4",
+    label: "Connected portal experiences",
+    detail:
+      "Student, family, facilitator and administrative experiences share one learning platform.",
   },
 ] as const;
 
 export default function CaidensCourageCaseStudyPage() {
   return (
     <div className="case-page case-page--caiden">
-      <main>
-        <div className={`${styles.inner} case-caiden-topbar`}>
-          <Link href="/content-strategy#stories" className="case-back">
-            ← Back to Content Strategy
-          </Link>
-        </div>
-
-        <section className="case-section section-spacing" aria-labelledby="caiden-title">
-          <div className={styles.inner}>
-            <p className="case-eyebrow">Caiden&apos;s Courage</p>
-            <h1 id="caiden-title" className="case-title display-heading display-heading-xl">
-              Caiden&apos;s Courage
-            </h1>
-            <p className="platform-systems-label">Director, Creative Technology</p>
-            <p className="case-body">
-              Product Design · Interactive Learning · Design Systems · Creative Technology
-            </p>
-            <div className="case-body case-section-prose">
-              <p>
-                Caiden&apos;s Courage is a story-driven learning ecosystem that brings
-                together original storytelling, interactive experiences, and technology to
-                help children develop confidence, focus, and emotional awareness.
-              </p>
-              <p>
-                Beginning with a graphic novel and companion workbook, the experience
-                extends into a digital learning platform designed for students, educators,
-                and families.
-              </p>
-            </div>
-            <img
-              className={visual.nativeImage}
-              src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Hero/Courage_Brand_Hero%20copy.webp"
-              alt="Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences."
-              width={1728}
-              height={1117}
-            />
-          </div>
-        </section>
-
-        <section className="case-section section-spacing" aria-labelledby="devices-heading">
-          <div className={styles.inner}>
-            <h2 id="devices-heading" className="display-heading display-heading-md">
-              Designing Courage Across Devices.
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                Focus Flame Academy extends the Caiden&apos;s Courage story world into a
-                responsive learning ecosystem, connecting students, educators, and families
-                through interactive adventures, character-guided learning, and meaningful
-                progression.
-              </p>
-            </div>
-            <div className={visual.deviceStack}>
+      <CaseStudyLightboxProvider>
+        <main>
+          <section className="case-hero" aria-label="Caiden's Courage case study">
+            <picture className="case-hero-media">
               <img
-                src="/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup.webp"
-                alt="Caiden's Courage mobile experience on a phone."
+                src={HERO_IMAGE}
+                alt="Caiden's Courage mobile interfaces arranged around the central B-4 Focus Flight Simulator screen."
                 width={2250}
                 height={1500}
-              />
-              <img
-                src="/images/Selected%20Works/caidencourage/images/Device%20Mockups/mobile_courage_mockup_hand.webp"
-                alt="A hand holding the Caiden's Courage mobile experience."
-                width={2250}
-                height={1500}
-                loading="lazy"
+                fetchPriority="high"
                 decoding="async"
               />
-              <img
-                src="/images/Selected%20Works/caidencourage/images/Device%20Mockups/websample_landing.webp"
-                srcSet="/images/Selected%20Works/caidencourage/images/Device%20Mockups/websample_landing.webp 2416w"
-                sizes="(min-width: 1344px) 1216px, calc(100vw - 32px)"
-                alt="Caiden's Courage website in a browser window, open to the landing page."
-                width={2416}
-                height={3186}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="case-section section-spacing" aria-labelledby="story-system-heading">
-          <div className={styles.inner}>
-            <h2 id="story-system-heading" className="display-heading display-heading-md">
-              From Story to System.
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                An original story became the foundation for a connected learning
-                ecosystem. Early sketches, character development, and visual storytelling
-                informed the design of interactive experiences for students, educators,
-                and families.
+            </picture>
+            <div className="case-hero-overlay case-caiden-hero-overlay" aria-hidden />
+            <div className="case-hero-pattern" aria-hidden />
+            <div className={`${styles.inner} case-hero-content`}>
+              <p className="case-hero-eyebrow">
+                0→1 Product Design / Education Technology
               </p>
-            </div>
-            <div className={visual.sketchGrid}>
-              <img
-                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/sketches/Courage_Caiden.webp"
-                alt="Caiden character sketches and turnaround, with oversized courage lettering."
-                width={4048}
-                height={2276}
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/sketches/curiosity_Miranda.webp"
-                alt="Miranda character sketches and turnaround, with oversized curiosity lettering."
-                width={4048}
-                height={2276}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <p className={visual.note}>
-              Original character sketches, turnaround studies, and visual development.
-            </p>
-          </div>
-        </section>
-
-        <section className="case-section section-spacing" aria-labelledby="brand-ecosystem-heading">
-          <div className={styles.inner}>
-            <h2 id="brand-ecosystem-heading" className="display-heading display-heading-md">
-              A Connected Design Ecosystem.
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                A unified design language connecting brand identity, character systems, and
-                digital interfaces to create a consistent experience across products,
-                platforms, and audiences.
+              <h1
+                id="caiden-title"
+                className="case-hero-title display-heading display-heading-xl"
+              >
+                Caiden&apos;s Courage
+              </h1>
+              <p className="case-hero-subtitle">
+                From a graphic novel to a connected learning platform.
               </p>
+              <Link href="/product" className="case-hero-back">
+                Back to Product →
+              </Link>
             </div>
-            <div className={visual.brandBleed}>
-              <img
-                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/Campaigns/Caiden_brandsystem.webp"
-                alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
-                width={2880}
-                height={1860}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="case-section section-spacing" aria-labelledby="b4-system-heading">
-          <div className={styles.inner}>
-            <h2 id="b4-system-heading" className="display-heading display-heading-md">
-              One Character. Three Perspectives.
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                B-4 is a functional character system, not a mascot. One recognizable
-                character connects three audiences through color, role, and behavior.
-              </p>
-              <p>Students. Educators and facilitators. Parents and guardians.</p>
+          <section
+            className="case-section section-spacing"
+            aria-label="Project introduction"
+          >
+            <div className={styles.inner}>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  I created Caiden&apos;s Courage to help neurodiverse children build
+                  confidence, focus and emotional awareness through storytelling.
+                </p>
+                <p>
+                  What began as an illustrated graphic novel evolved into a connected
+                  learning experience for children, families and educators.
+                </p>
+              </div>
             </div>
-            <img
-              className={visual.nativeImage}
-              src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B-4herosheet%20copy.webp"
-              alt="B-4 character sheet with Caiden, development sketches, idle units, and transformed guides for students, facilitators, and parents."
-              width={1728}
-              height={1815}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </section>
+          </section>
 
-        <section className="case-section section-spacing" aria-labelledby="b4-action-heading">
-          <div className={styles.inner}>
-            <h2 id="b4-action-heading" className="display-heading display-heading-md">
-              B-4 in Action.
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                The character system is integrated into the product interfaces students,
-                educators, and families use.
-              </p>
-            </div>
-            <div className={visual.stack}>
-              <img
-                className={visual.nativeImage}
-                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp"
-                alt="Facilitator view of the B-4 guide, with camp progress, mission launch, and explorer status."
-                width={1728}
-                height={1117}
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                className={visual.nativeImage}
-                src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action_1.webp"
-                alt="Facilitator view of the explorer roster, student session launcher, and program insights."
-                width={1728}
-                height={1117}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </section>
+          <ExecutiveSummary slug="caidens-courage" />
 
-        <section className="case-section section-spacing" aria-label="Interactive B-4 guide">
-          <div className={styles.inner}>
-            <B4Guide />
-          </div>
-        </section>
+          <CaseStudyImpactMetrics
+            headingId="caiden-glance-heading"
+            heading="Product at a Glance"
+            lead="These figures describe the published product scope. They are not learning-outcome or dashboard demonstration metrics."
+            metrics={productFacts}
+          />
 
-        <ExecutiveSummary slug="caidens-courage" />
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-challenge-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">The Challenge</p>
+              <h2
+                id="caiden-challenge-heading"
+                className="display-heading display-heading-md"
+              >
+                How do we help neurodiverse kids
+                <br />
+                build confidence and focus?
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  For children who struggle with focus and emotional regulation, learning
+                  can sometimes feel like a series of corrections.
+                </p>
+                <p>
+                  I wanted to create an experience where children could recognize their
+                  strengths, practice new skills and see themselves reflected in the story.
+                </p>
+                <p>
+                  The opportunity was to extend that experience beyond the pages of a
+                  graphic novel and into everyday life.
+                </p>
+              </div>
+              <div className={visual.challengeStack}>
+                <CaseStudyExpandableFigure
+                  src={OPPORTUNITY_IMAGE}
+                  alt="A child using the Caiden's Courage learning experience on a laptop."
+                  width={6000}
+                  height={4000}
+                  className={visual.challengeFigure}
+                />
+                <img
+                  className={visual.challengeImage}
+                  src={HANDHELD_IMAGE}
+                  alt="Caiden's Courage mobile dashboard displaying weekly challenges, learning activities and personalized progress on a handheld device."
+                  width={2250}
+                  height={1500}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <CaseStudyExpandableFigure
+                  src={HERO_IMAGE}
+                  alt="Caiden's Courage mobile interfaces arranged around the central B-4 Focus Flight Simulator screen."
+                  width={2250}
+                  height={1500}
+                  className={visual.challengeFigure}
+                />
+              </div>
+            </div>
+          </section>
 
-        {/* How It Was Built */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="caiden-how-built-heading"
-        >
-          <div className={styles.inner}>
-            <p className="platform-systems-label">Building the System</p>
-            <h2
-              id="caiden-how-built-heading"
-              className="display-heading display-heading-md"
-            >
-              How It Was Built
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                I designed and built the interactive learning platform, quest system, and
-                educator experience directly — moving from product architecture and UX into
-                working prototypes using React, TypeScript, Supabase, APIs, SQL, and
-                AI-assisted development workflows.
-              </p>
-              <p>
-                Instead of treating design as a handoff, I used working software to test
-                interaction models, progression systems, user states, and content behavior.
-                That allowed the product to evolve through real use rather than static
-                documentation alone.
-              </p>
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-opportunity-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Product Strategy</p>
+              <h2
+                id="caiden-opportunity-heading"
+                className="display-heading display-heading-md"
+              >
+                What happens after the last page?
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  A graphic novel could introduce children to a character they identify
+                  with. A connected digital experience could give them opportunities to
+                  practice what they learned, revisit important moments and share their
+                  progress with the adults supporting them.
+                </p>
+                <p>
+                  I designed the product around three connected audiences, each with
+                  different needs and motivations.
+                </p>
+              </div>
+              <div className={visual.audienceGrid}>
+                <article className={visual.audienceCard}>
+                  <p className={visual.audienceKicker}>Children</p>
+                  <h3 className={visual.audienceTitle}>Practice through play</h3>
+                  <p className={visual.audienceCopy}>
+                    Explore stories, complete activities and practice new skills through
+                    interactive experiences.
+                  </p>
+                </article>
+                <article className={visual.audienceCard}>
+                  <p className={visual.audienceKicker}>Families</p>
+                  <h3 className={visual.audienceTitle}>See progress clearly</h3>
+                  <p className={visual.audienceCopy}>
+                    Understand progress, support learning routines and identify meaningful
+                    next steps.
+                  </p>
+                </article>
+                <article className={visual.audienceCard}>
+                  <p className={visual.audienceKicker}>Educators</p>
+                  <h3 className={visual.audienceTitle}>Support the group</h3>
+                  <p className={visual.audienceCopy}>
+                    Facilitate activities, monitor participation and support classroom
+                    learning.
+                  </p>
+                </article>
+              </div>
             </div>
-            <div
-              className="case-caiden-pillars"
-              role="list"
-              aria-label="Technical capabilities"
-            >
-              {howItWasBuiltStack.map((item) => (
-                <span
-                  key={item}
-                  role="listitem"
-                  className="case-chip case-caiden-pillar-chip"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Overview — strategy + transformation loop */}
-        <section
-          className="case-section case-caiden-overview-band section-spacing"
-          aria-labelledby="caiden-overview-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="caiden-overview-heading"
-              className="display-heading display-heading-xl case-caiden-overview-heading"
-            >
-              How do we help{" "}
-              <span className="case-caiden-overview-accent">neurodiverse kids</span> build
-              confidence and focus?
-            </h2>
-            <div className="case-caiden-overview-strategy">
-              <p className="case-caiden-overview-kicker">Strategy</p>
-              <p className="case-caiden-overview-strategy-text">
-                Answering that question required more than a book, curriculum, or digital
-                experience. I needed to design a connected product system capable of turning
-                storytelling, interactive learning, games, progress, rewards, and educator
-                tools into one experience that could evolve with the people using it.
-              </p>
-            </div>
-            <div className="ffa-position">
-              <p className="case-caiden-overview-kicker">Competitive Positioning</p>
-              <h3 className="display-heading display-heading-md">
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-framework-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Product Strategy</p>
+              <h2
+                id="caiden-framework-heading"
+                className="display-heading display-heading-md"
+              >
                 Where storytelling meets learning.
-              </h3>
-              <p className="case-caiden-overview-strategy-text">
-                An original story world connecting publishing, interactive technology and
-                social-emotional learning.
-              </p>
-              <img
-                className={visual.nativeImage}
-                src="/images/Selected%20Works/caidencourage/images/B-4%20units_Interaction/focusflame_diagram.webp"
-                alt="Focus Flame Academy diagram connecting storytelling, technology, and education."
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  I built Caiden&apos;s Courage around three connected disciplines:
+                  storytelling, technology and education. Each plays a distinct role in how
+                  children engage, practice new skills and continue learning beyond the
+                  pages of the graphic novel.
+                </p>
+              </div>
+              <CaseStudyExpandableFigure
+                src={FRAMEWORK_IMAGE}
+                alt="Focus Flame Academy framework connecting storytelling, technology and education around the central flame icon, with graphic novel, device mockups and curriculum artwork."
                 width={2400}
                 height={1350}
+                className={visual.frameworkFigure}
+              />
+              <ul className={visual.frameworkList}>
+                <li>
+                  <h3>Storytelling</h3>
+                  <p>
+                    Original characters and narrative experiences create an emotional
+                    connection and introduce real-world challenges through the story.
+                  </p>
+                </li>
+                <li>
+                  <h3>Technology</h3>
+                  <p>
+                    Interactive adventures, digital activities and progress tracking extend
+                    the experience across devices and learning environments.
+                  </p>
+                </li>
+                <li>
+                  <h3>Education</h3>
+                  <p>
+                    Guided curriculum, facilitator tools and assessments support structured
+                    learning at home and in the classroom.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-architecture-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Systems Thinking</p>
+              <h2
+                id="caiden-architecture-heading"
+                className="display-heading display-heading-md"
+              >
+                One story. Four connected experiences.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Designing Caiden&apos;s Courage required a product architecture that could
+                  support different audiences while maintaining a shared learning
+                  experience.
+                </p>
+              </div>
+              <CaidenEcosystemDiagram />
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-student-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Student Experience</p>
+              <h2
+                id="caiden-student-heading"
+                className="display-heading display-heading-md"
+              >
+                Making practice feel like an adventure.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  I designed the student experience around familiar characters, approachable
+                  activities and visible progress. Each interaction gives children a clear
+                  next step while maintaining a connection to the world introduced in the
+                  graphic novel.
+                </p>
+              </div>
+              <div className={visual.decisionGrid}>
+                <article className={visual.decisionCard}>
+                  <p className={visual.decisionKicker}>Next actions</p>
+                  <h3 className={visual.decisionTitle}>Clear next actions</h3>
+                  <p className={visual.decisionCopy}>
+                    Each screen points children toward one available adventure or activity.
+                  </p>
+                </article>
+                <article className={visual.decisionCard}>
+                  <p className={visual.decisionKicker}>Navigation</p>
+                  <h3 className={visual.decisionTitle}>Age-appropriate navigation</h3>
+                  <p className={visual.decisionCopy}>
+                    Large targets, short labels and familiar character guidance keep the
+                    path easy to follow.
+                  </p>
+                </article>
+                <article className={visual.decisionCard}>
+                  <p className={visual.decisionKicker}>Progress</p>
+                  <h3 className={visual.decisionTitle}>Visible progress</h3>
+                  <p className={visual.decisionCopy}>
+                    Completion states, encouragement and consistent interactions make
+                    practice feel continuous.
+                  </p>
+                </article>
+              </div>
+              <div className={visual.showcase}>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Student adventure selection</h3>
+                  <p className={visual.showcaseCopy}>
+                    Children choose the next story mission with B-4 present as a guide and
+                    a visible completion state.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={STUDENT_ADVENTURE_IMAGE}
+                    alt="Caiden's Courage student interface for choosing the next Focus Flame adventure, with B-4 guidance and three story missions."
+                    width={3456}
+                    height={1744}
+                    className={visual.figure}
+                  />
+                </article>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Interactive learning activities</h3>
+                  <p className={visual.showcaseCopy}>
+                    Story activities, weekly challenges and reading practice stay connected
+                    to the same character world.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={STUDENT_PHONES_IMAGE}
+                    alt="Caiden's Courage mobile screens showing character activities, a weekly adventure question, a family challenge prompt and resource access."
+                    width={1920}
+                    height={1080}
+                    className={visual.figure}
+                  />
+                </article>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Cross-device student platform</h3>
+                  <p className={visual.showcaseCopy}>
+                    The student experience was designed to remain recognizable across
+                    desktop, tablet and phone.
+                  </p>
+                  <img
+                    className={visual.nativeImage}
+                    src={STUDENT_PLATFORM_IMAGE}
+                    alt="Caiden's Courage student platform shown across desktop, laptop and phone."
+                    width={5480}
+                    height={3360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </article>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Interactive story play</h3>
+                  <p className={visual.showcaseCopy}>
+                    Gameplay keeps practice inside the story world, with character feedback
+                    and a clear return path.
+                  </p>
+                  <CaseCinematicVideo
+                    src={INTERACTIVE_VIDEO}
+                    ariaLabel="Caiden's Courage interactive student gameplay"
+                  />
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-family-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Family Experience</p>
+              <h2
+                id="caiden-family-heading"
+                className="display-heading display-heading-md"
+              >
+                Designing for the adults
+                <br />
+                behind every child.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Supporting a child&apos;s development requires visibility into their
+                  progress. I designed a family experience that brings learning activities,
+                  milestones and personalized guidance into one connected dashboard.
+                </p>
+              </div>
+              <div className={visual.showcase}>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Family Dashboard</h3>
+                  <p className={visual.showcaseCopy}>
+                    Parents can review weekly activities, track learning progress, celebrate
+                    milestones and identify areas that need attention from a single
+                    dashboard.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={FAMILY_DASHBOARD_IMAGE}
+                    alt="Caiden's Courage family dashboard showing activity completion, weekly adventures, family goals and progress across multiple learning categories."
+                    width={FAMILY_SCREEN_SIZE.width}
+                    height={FAMILY_SCREEN_SIZE.height}
+                    className={visual.figure}
+                  />
+                </article>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>
+                    From progress to personalized guidance.
+                  </h3>
+                  <p className={visual.showcaseCopy}>
+                    B-4 translates activity data into approachable summaries and recommended
+                    next steps, helping families understand how to support their
+                    child&apos;s continued development.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={FAMILY_PROGRESS_IMAGE}
+                    alt="B-4 progress insights panel displaying activity summaries, recommendations, supporting metrics and suggested next actions."
+                    width={FAMILY_SCREEN_SIZE.width}
+                    height={FAMILY_SCREEN_SIZE.height}
+                    className={visual.figure}
+                  />
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-facilitator-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Facilitator Experience</p>
+              <h2
+                id="caiden-facilitator-heading"
+                className="display-heading display-heading-md"
+              >
+                Bringing the experience into the classroom.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Expanding into classroom environments introduced a different set of
+                  product requirements. Educators needed a way to organize students,
+                  facilitate activities and understand participation across an entire group.
+                </p>
+                <p>
+                  I designed the facilitator experience around classroom management,
+                  learning visibility and repeatable weekly activities.
+                </p>
+              </div>
+              <div className={visual.showcase}>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Facilitator dashboard</h3>
+                  <p className={visual.showcaseCopy}>
+                    The facilitator view brings camp progress, mission launch and explorer
+                    status into one working surface. Demonstration data is used throughout.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={FACILITATOR_DASHBOARD_IMAGE}
+                    alt="Caiden's Courage facilitator dashboard showing camp progress, mission launch, participation counts and B-4 guidance."
+                    width={1728}
+                    height={1117}
+                    className={visual.figure}
+                  />
+                </article>
+                <article className={visual.showcaseItem}>
+                  <h3 className={visual.showcaseTitle}>Roster, baseline and program snapshot</h3>
+                  <p className={visual.showcaseCopy}>
+                    Educators can review the student roster, launch a session, inspect
+                    baseline completion and share program access. The screens use
+                    demonstration records rather than identifiable student information.
+                  </p>
+                  <CaseStudyExpandableFigure
+                    src={FACILITATOR_ROSTER_IMAGE}
+                    alt="Caiden's Courage facilitator roster with student session launcher, baseline completion insight and program snapshot using demonstration data."
+                    width={1728}
+                    height={1117}
+                    className={visual.figure}
+                  />
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-b4-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Interaction Design</p>
+              <h2 id="caiden-b4-heading" className="display-heading display-heading-md">
+                B-4. A familiar guide across the experience.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  B-4 connects the fictional world of Caiden&apos;s Courage with the digital
+                  learning experience. I developed different visual personalities and
+                  interaction patterns to create a recognizable guide across student, family
+                  and educator experiences.
+                </p>
+                <p>
+                  The interaction model uses color, role and feedback to keep guidance
+                  consistent: students receive encouragement, families receive progress
+                  context, and facilitators receive classroom status.
+                </p>
+              </div>
+              <img
+                className={visual.nativeImage}
+                src={B4_SHEET_IMAGE}
+                alt="B-4 character variations for student, facilitator and family experiences."
+                width={1728}
+                height={1815}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <div className="case-caiden-transformation-grid" role="list">
-              {transformationLoopCards.map((card) => (
-                <figure
-                  key={card.eyebrow}
-                  className="case-caiden-transformation-card"
-                  role="listitem"
-                >
-                  <p className="case-caiden-transformation-eyebrow">{card.eyebrow}</p>
-                  <div className="case-caiden-transformation-media">
-                    <img
-                      src={card.src}
-                      alt={card.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={1920}
-                      height={1080}
-                    />
-                  </div>
-                  <figcaption className="case-caiden-transformation-caption">
-                    <span className="case-caiden-transformation-caption-keyword">
-                      {card.captionKeyword}
-                    </span>
-                    {" - "}
-                    <span className="case-caiden-transformation-caption-body">
-                      {card.captionBody}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+          </section>
 
-            <div className="case-caiden-ecosystem-loop-grid" role="list">
-              {ecosystemLoopColumns.map((column) => (
-                <div key={column.label} className="case-caiden-ecosystem-loop-col" role="listitem">
-                  <p className="case-caiden-ecosystem-loop-kicker">{column.label}</p>
-                  <ul className="case-caiden-ecosystem-loop-list">
-                    {column.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          <section className="case-section section-spacing" aria-label="Interactive B-4 guide">
+            <div className={styles.inner}>
+              <B4Guide />
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Editorial — franchise positioning (blue) */}
-        <section
-          className="case-section case-caiden-editorial section-spacing"
-          aria-labelledby="overview-band-heading"
-        >
-          <p className="case-caiden-editorial-bg-quote" aria-hidden>
-            Find Your Flame.
-          </p>
-          <div className={`${styles.inner} case-caiden-editorial-layout`}>
-            <div className="case-caiden-editorial-copy">
-              <p className="case-caiden-editorial-label">Franchise Ecosystem</p>
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-system-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Design System</p>
               <h2
-                id="overview-band-heading"
-                className="display-heading case-caiden-editorial-title"
+                id="caiden-system-heading"
+                className="display-heading display-heading-md"
               >
-                Building a story-driven franchise ecosystem for modern kids, families, and
-                educators.
+                A design system that connects story and software.
               </h2>
-              <div className="case-caiden-editorial-prose">
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
                 <p>
-                  A story-driven franchise ecosystem combining entertainment, SEL, interactive
-                  systems, and audience participation into a scalable emotional learning
-                  platform.
+                  I developed a shared visual language that could translate across printed
+                  materials, interactive learning activities and digital dashboards while
+                  giving each audience an experience appropriate to their needs.
                 </p>
               </div>
-              <ul className="case-caiden-editorial-points">
-                {editorialPoints.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <p className="case-caiden-editorial-signal">
-                Built as a scalable ecosystem for publishing, streaming, interactive learning,
-                and future licensing expansion.
-              </p>
-            </div>
-            <div className="case-caiden-editorial-stack" role="list">
-              {editorialVideos.map((video, index) => (
-                <figure
-                  key={video.src}
-                  className={`case-caiden-editorial-poster${
-                    video.stagger ? ` case-caiden-editorial-poster--stagger-${video.stagger}` : ""
-                  }`}
-                  role="listitem"
-                >
-                  <div className="case-caiden-editorial-poster-inner">
-                    <CaseCinematicVideo
-                      src={video.src}
-                      ariaLabel={video.ariaLabel}
-                      className="case-caiden-editorial-video"
-                    />
-                  </div>
-                  <figcaption className="case-caiden-editorial-caption">
-                    <span className="case-caiden-editorial-caption-meta" aria-hidden>
-                      <span>{video.meta}</span>
-                      <span>9:16</span>
-                    </span>
-                    <q className="case-caiden-editorial-caption-quote">{video.quote}</q>
-                    <span className="case-caiden-editorial-caption-role">{video.caption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 2 — The Opportunity */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="opportunity-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="opportunity-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              The Opportunity
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                Modern kids are overwhelmed, overstimulated, and emotionally disconnected from
-                traditional educational media.
-              </p>
-              <p>
-                Parents want meaningful content, emotional tools, and positive screen time.
-                Educators want engagement, SEL support, and culturally relevant learning systems.
-              </p>
-              <p>
-                Most educational platforms feel instructional. Most entertainment platforms lack
-                emotional depth.
-              </p>
-              <p>Caiden&apos;s Courage was designed to bridge both worlds.</p>
-            </div>
-            <div className="case-grid case-grid--2 case-caiden-opportunity-grid">
-              {opportunityCards.map((card) => (
-                <article
-                  key={card.title}
-                  className="case-card case-card--light case-caiden-opportunity-card"
-                >
-                  <h3 className="case-card-title">{card.title}</h3>
-                  <p className="case-card-body">{card.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="case-visual-lang-layout case-challenge-sticky-layout platform-systems-section">
-              <aside
-                className="case-visual-lang-sticky platform-systems-aside"
-                aria-labelledby="platform-systems-heading"
-              >
-                <p className="platform-systems-label">FROM STORY TO PARTICIPATION</p>
-                <h3
-                  id="platform-systems-heading"
-                  className="case-visual-lang-sticky-title platform-systems-title"
-                >
-                  Platform Systems
-                </h3>
-                <ul className="platform-systems-list">
-                  {platformPillars.map((pillar) => (
-                    <li key={pillar}>{pillar}</li>
-                  ))}
-                </ul>
-                <p className="platform-systems-statement">
-                  Designed to help kids feel seen, capable, and emotionally confident.
-                </p>
-              </aside>
-              <div
-                className="case-visual-lang-stills platform-visual-grid"
-                role="list"
-              >
-                {platformVisuals.map((visual) => (
-                  <figure
-                    key={visual.src}
-                    className="case-visual-lang-still platform-visual-card"
-                    role="listitem"
-                  >
-                    <div className="platform-visual-frame">
-                      <img
-                        src={visual.src}
-                        alt={visual.alt}
-                        loading="lazy"
-                        decoding="async"
-                        width={1600}
-                        height={1000}
-                      />
-                      <span className="platform-visual-overlay" aria-hidden />
-                      <span className="platform-visual-glow" aria-hidden />
-                    </div>
-                    <figcaption className="platform-visual-caption">
-                      <span className="platform-visual-caption-meta">
-                        <span>{visual.meta}</span>
-                        <span>{visual.descriptor}</span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3 — Platform Architecture & Systems Design */}
-        <section
-          className="case-section case-section-dark section-spacing"
-          aria-labelledby="ecosystem-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="ecosystem-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Platform Architecture &amp; Systems Design
-            </h2>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              The experience needed to work as one connected system across students,
-              educators, families, content, progression, and reporting. I directed the
-              product and creative architecture that connected these touchpoints while
-              designing the platform to support new missions, games, learning experiences,
-              and community features without rebuilding the underlying experience each
-              time.
-            </p>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              This was not built as a single book. It was designed as a world that could expand
-              across publishing, streaming, games, classroom programs, merchandise, and community
-              activations.
-            </p>
-
-            <ol
-              className="case-caiden-franchise-flow case-caiden-franchise-flow--tight"
-              aria-label="Ecosystem pillars"
-            >
-              {ecosystemFlow.map((step, i) => (
-                <li key={step.label} className="case-caiden-franchise-flow-step">
-                  <span className="case-caiden-franchise-flow-index" aria-hidden>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="case-caiden-franchise-flow-label">{step.label}</h3>
-                  <p className="case-caiden-franchise-flow-body">{step.body}</p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="case-body case-section-prose case-caiden-subsection-pad">
-              <h3
-                id="one-product-heading"
-                className="case-heading display-heading display-heading--light display-heading-md"
-              >
-                One Product. Multiple User Experiences.
-              </h3>
-              <p className="case-section-lead case-section-lead--muted">
-                The platform serves different users without treating them as disconnected
-                products. Students move through stories, missions, games, rewards, and
-                progression. Educators manage participants, activities, assessments, and
-                reporting. Families connect to progress and supporting experiences, while
-                administrative tools manage the programs, content, and data underneath them.
-              </p>
-              <p className="case-section-lead case-section-lead--muted">
-                The architecture was designed so those experiences could share identity,
-                content, progress, permissions, and behavioral data across the same product
-                ecosystem.
-              </p>
-            </div>
-
-            <div className="case-visual-lang-layout case-challenge-sticky-layout case-caiden-ecosystem-stack-section">
-              <aside
-                className="case-visual-lang-sticky case-caiden-ecosystem-stack-aside"
-                aria-labelledby="courage-ecosystem-heading"
-              >
-                <p className="case-caiden-ecosystem-stack-eyebrow">
-                  Ecosystem Architecture
-                </p>
-                <h3
-                  id="courage-ecosystem-heading"
-                  className="case-visual-lang-sticky-title case-caiden-ecosystem-stack-title"
-                >
-                  The Courage Ecosystem
-                </h3>
-                <ul className="case-caiden-ecosystem-stack-list">
-                  {courageEcosystemBullets.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </aside>
-              <div
-                className="case-visual-lang-stills case-caiden-ecosystem-stack-stills"
-                role="list"
-              >
-                {ecosystemMaps.map((map) => (
-                  <figure
-                    key={map.src}
-                    className="case-caiden-ecosystem-stack-card"
-                    role="listitem"
-                  >
-                    <div className="case-caiden-ecosystem-stack-frame">
-                      <img
-                        src={map.src}
-                        alt={map.alt}
-                        loading="lazy"
-                        decoding="async"
-                        width={1600}
-                        height={1000}
-                      />
-                      <span
-                        className="case-caiden-ecosystem-stack-glow"
-                        aria-hidden
-                      />
-                    </div>
-                    <figcaption className="case-caiden-ecosystem-stack-caption">
-                      <span
-                        className="case-caiden-ecosystem-stack-meta"
-                        aria-hidden
-                      >
-                        <span>{map.meta}</span>
-                        <span>{map.descriptor}</span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="case-section section-spacing" aria-labelledby="ffa-commercial-heading">
-          <div className={styles.inner}>
-            <p className="case-overview-kicker">Commercial Strategy</p>
-            <h2 id="ffa-commercial-heading" className="display-heading display-heading-md">
-              From individual adoption to institutional scale.
-            </h2>
-            <div className="ffa-offers">
-              <article className="ffa-offer">
+              <CaseStudyExpandableFigure
+                src={COLLAGE_IMAGE}
+                alt="Caiden's Courage brand collage featuring graphic novel illustrations, navy and gold identity, B-4 character artwork, digital product interfaces and story-world visuals."
+                width={1728}
+                height={1117}
+                className={visual.collageFigure}
+              />
+              <div className={visual.systemGrid}>
                 <img
-                  src="/images/Portfolio%20Cards/Caidenscourage/CaidenBook.webp"
-                  alt="An open Caiden's Courage graphic novel beside the published book."
+                  src={BRAND_SYSTEM_IMAGE}
+                  alt="Caiden's Courage design system covering color, typography, character applications and interface patterns."
+                  width={2880}
+                  height={1860}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src={BRAND_CARDS_IMAGE}
+                  alt="Caiden's Courage interface and brand cards showing reusable visual components."
+                  width={1920}
+                  height={1357}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-build-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Product Development</p>
+              <h2 id="caiden-build-heading" className="display-heading display-heading-md">
+                Building the platform.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Bringing the product to life required translating the learning experience
+                  into a functioning platform with different roles, workflows and
+                  operational requirements.
+                </p>
+                <p>
+                  My work extended across product architecture, interface design,
+                  development and the systems supporting the experience behind the scenes.
+                </p>
+              </div>
+              <div className={visual.capabilityGrid}>
+                <article className={visual.capabilityCard}>
+                  <p className={visual.capabilityKicker}>Architecture</p>
+                  <h3 className={visual.capabilityTitle}>Role-based experiences</h3>
+                  <p className={visual.capabilityCopy}>
+                    Student, family, facilitator and administrative workflows share one
+                    product structure while presenting different tasks.
+                  </p>
+                </article>
+                <article className={visual.capabilityCard}>
+                  <p className={visual.capabilityKicker}>Learning</p>
+                  <h3 className={visual.capabilityTitle}>Activities and progress</h3>
+                  <p className={visual.capabilityCopy}>
+                    Interactive activities, assessment visibility and progress tracking
+                    connect practice with later review.
+                  </p>
+                </article>
+                <article className={visual.capabilityCard}>
+                  <p className={visual.capabilityKicker}>Operations</p>
+                  <h3 className={visual.capabilityTitle}>Commerce and program tools</h3>
+                  <p className={visual.capabilityCopy}>
+                    Customer-facing purchase paths and operational tools support families
+                    and programs using the product.
+                  </p>
+                </article>
+                <article className={visual.capabilityCard}>
+                  <p className={visual.capabilityKicker}>Build</p>
+                  <h3 className={visual.capabilityTitle}>Working software</h3>
+                  <p className={visual.capabilityCopy}>
+                    I designed and built the interactive platform with React, TypeScript,
+                    Supabase, SQL and APIs, using working software to test interaction
+                    models and product states.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-gtm-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Go-to-Market Strategy</p>
+              <h2 id="caiden-gtm-heading" className="display-heading display-heading-md">
+                Taking the product to market.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Bringing Caiden&apos;s Courage to market required decisions beyond the
+                  interface. I managed the development of the physical product, packaging,
+                  digital distribution and customer experience, connecting the learning
+                  platform with a product families and schools could purchase and use.
+                </p>
+              </div>
+              <div className={visual.fullBleed}>
+                <img
+                  src={BOOK_IMAGE}
+                  alt="Caiden Vale and the Focus Flame graphic novel, shown open and closed as a manufactured physical product."
                   width={5680}
                   height={3420}
                   loading="lazy"
                   decoding="async"
                 />
-                <h3>Family</h3>
-                <p className="ffa-role">Consumer adoption</p>
-                <p>Graphic novels, companion workbooks and interactive learning experiences.</p>
-              </article>
-              <article className="ffa-offer">
+              </div>
+              <div className={visual.commerceGrid}>
                 <img
-                  src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action.webp"
-                  alt="Facilitator view of the B-4 guide, with camp progress, mission launch, and explorer status."
+                  src={PACKAGING_IMAGE}
+                  alt="Caiden's Courage physical product packaging."
+                  width={3174}
+                  height={1932}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src={COURAGE_BOXES_IMAGE}
+                  alt="Caiden's Courage Courage Box packaging and physical product set."
+                  width={1728}
+                  height={555}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src={COMIC_CON_IMAGE}
+                  alt="Caiden's Courage presented at LA Comic Con."
                   width={1728}
                   height={1117}
                   loading="lazy"
                   decoding="async"
                 />
-                <h3>Classroom</h3>
-                <p className="ffa-role">Educator adoption</p>
-                <p>Structured curriculum, facilitator tools, assessments and classroom progress.</p>
-              </article>
-              <article className="ffa-offer">
                 <img
-                  src="/images/Selected%20Works/caidencourage/images/Marketing_Branding/B_4_interact_in_action_1.webp"
-                  alt="Program insights with the explorer roster, baseline completion, and academy reporting."
-                  width={1728}
-                  height={1117}
+                  src={COMMERCE_IMAGE}
+                  alt="Caiden's Courage customer-facing website and commerce experience."
+                  width={1600}
+                  height={2110}
                   loading="lazy"
                   decoding="async"
                 />
-                <h3>Institution</h3>
-                <p className="ffa-role">Organizational expansion</p>
-                <p>School licensing, program implementation, onboarding and institutional reporting.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* Full-bleed branding banner — below The Courage Ecosystem / Franchise Ecosystem Vision */}
-        <figure className="case-caiden-banner-separator" aria-hidden="true">
-          <img
-            src={BRANDING_BANNER}
-            alt="Caiden's Courage branding banner — Find Your Flame franchise campaign"
-            loading="lazy"
-            decoding="async"
-            width={2880}
-            height={1200}
-          />
-        </figure>
-
-        {/* 4 — Creative Strategy */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="strategy-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="strategy-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              Creative Strategy
-            </h2>
-            <p className="case-caiden-statement case-caiden-statement--light">
-              Focus Is Your Flame.
-            </p>
-            <div className="case-body case-section-prose">
-              <p>
-                Creative direction became part of the interaction model, not a layer applied
-                after the product was built. The core positioning platform reframed focus as
-                confidence, identity, and inner power rather than discipline.
-              </p>
-              <p>
-                Instead of asking kids to &ldquo;pay attention,&rdquo; the brand invited them to
-                discover the power already inside them.
-              </p>
-            </div>
-
-            <div className="case-grid case-grid--3 case-caiden-audience-grid">
-              {audienceSegments.map((segment) => (
-                <article
-                  key={segment.title}
-                  className="case-card case-card--light case-caiden-audience-card"
-                >
-                  <p className="case-caiden-audience-label">Audience</p>
-                  <h3 className="case-card-title">{segment.title}</h3>
-                  <p className="case-card-body">{segment.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <p className="case-caiden-statement case-caiden-emotional-outcome">
-              Kids don&apos;t just consume the story. They become participants in the world.
-            </p>
-
-            <div
-              className="case-caiden-participation"
-              aria-label="Participation system reels"
-            >
-              <p className="case-caiden-participation-eyebrow">
-                Participation System
-              </p>
-              <p className="case-caiden-participation-lead">
-                Interaction moments designed for participation, identity, and
-                emotional engagement.
-              </p>
-              <div className="case-caiden-participation-grid" role="list">
-                {participationSlides.map((slide, index) => (
-                  <figure
-                    key={slide.src}
-                    className={`case-caiden-participation-card case-caiden-participation-card--${
-                      index < 3 ? "top" : "bottom"
-                    } case-caiden-participation-card--${index + 1}`}
-                    role="listitem"
-                  >
-                    <div className="case-caiden-participation-frame">
-                      <CaseCinematicVideo
-                        src={slide.src}
-                        ariaLabel={slide.ariaLabel}
-                        className="case-caiden-participation-video"
-                      />
-                      <span className="case-caiden-participation-glow" aria-hidden />
-                    </div>
-                    <figcaption className="case-caiden-participation-caption">
-                      <span className="case-caiden-participation-meta" aria-hidden>
-                        <span>{slide.meta}</span>
-                        <span>{slide.label}</span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 5 — Experience Design */}
-        <section
-          className="case-section case-section-dark section-spacing case-caiden-section-experience"
-          aria-labelledby="experience-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="experience-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Experience Design
-            </h2>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              The experience was designed around behavior, state, and progression — not just
-              screens.
-            </p>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              Each interaction needed to understand where a learner was in the journey, what
-              they had completed, what they had earned, and what should happen next. That
-              required the UX, content model, progression system, and underlying data to work
-              together.
-            </p>
-
-            <div className="case-grid case-grid--3 case-caiden-experience-grid">
-              {experienceCards.map((card, index) => (
-                <article key={card.title} className="case-card case-caiden-experience-card">
-                  <span className="case-caiden-module-index" aria-hidden>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="case-card-title">{card.title}</h3>
-                  <p className="case-card-body">{card.body}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="case-body case-section-prose case-caiden-subsection-pad">
-              <p className="case-caiden-ecosystem-stack-eyebrow">Interaction Systems</p>
-              <h3
-                id="designing-product-remembers-heading"
-                className="case-heading display-heading display-heading--light display-heading-md"
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-validation-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">Product Validation</p>
+              <h2
+                id="caiden-validation-heading"
+                className="display-heading display-heading-md"
               >
-                Designing a Product That Remembers
-              </h3>
-              <p className="case-section-lead case-section-lead--muted">
-                Student identity, mission completion, Focus Coins, badges, B-4 selection,
-                assessment state, and current adventures persist across the experience.
-                Designing those states forced the product thinking beyond individual screens
-                and into the behavior of the system itself.
-              </p>
-            </div>
-
-            <figure className="case-caiden-media-figure case-caiden-interactive-media">
-              <CaseCinematicVideo
-                src={INTERACTIVE_VIDEO}
-                poster={OVERVIEW_IMAGE}
-                ariaLabel="Caiden's Courage interactive SEL experience gameplay"
-                className="case-caiden-interactive-video"
-              />
-              <figcaption className="case-visual-caption case-visual-caption--dark">
-                Interactive Experience · SEL gameplay
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* 6 — Content Engine */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="content-engine-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="content-engine-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              Cross-Platform Content Engine
-            </h2>
-            <p className="case-body case-section-lead">
-              The content system was designed so one story idea could become multiple
-              connected product experiences instead of isolated pieces of media. A
-              narrative moment could extend into an interactive story, game mechanic,
-              mission, educator activity, animation, or family touchpoint while remaining
-              part of the same ecosystem.
-            </p>
-            <figure className="case-caiden-media-figure case-caiden-content-engine-figure">
-              <img
-                src={CONTENT_ENGINE_IMAGE}
-                alt="Caiden's Courage cross-platform content engine — social, video, classroom, digital, and community channels"
-                loading="lazy"
-                decoding="async"
-                width={1600}
-                height={900}
-              />
-            </figure>
-
-            <div className="case-caiden-pillars" role="list" aria-label="Content pillars">
-              {contentPillars.map((pillar) => (
-                <span key={pillar} role="listitem" className="case-chip case-caiden-pillar-chip">
-                  {pillar}
-                </span>
-              ))}
-            </div>
-
-            <p className="case-body case-section-lead">
-              The goal was to make the audience feel like they were part of the world — not just
-              watching it.
-            </p>
-          </div>
-        </section>
-
-        {/* 7 — 365 Campaign System */}
-        <section
-          className="case-section case-section-dark section-spacing campaign-system-section"
-          aria-labelledby="campaign-heading"
-        >
-          <p className="campaign-system-bg-word" aria-hidden>
-            Find Your Flame
-          </p>
-          <div className={`${styles.inner} campaign-system-inner`}>
-            <h2
-              id="campaign-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl campaign-system-heading"
-            >
-              365 Campaign System
-            </h2>
-
-            <div className="campaign-editorial-grid">
-              <article className="campaign-identity">
-                <p className="campaign-kicker">Engagement Architecture</p>
-                <h3 className="campaign-title">Find Your Flame</h3>
-                <p className="campaign-primary-line">Focus Is Your Flame.</p>
-                <p className="campaign-supporting-line">Where Focus Becomes Power.</p>
-                <p className="campaign-body">
-                  The same product thinking extended into an ongoing engagement
-                  architecture. Content, social touchpoints, community participation,
-                  interactive experiences, partnerships, and physical products were designed
-                  to move audiences back into the larger ecosystem rather than operate as
-                  isolated campaigns.
+                Learning from real classrooms.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Introducing Caiden&apos;s Courage into educational settings gave me
+                  opportunities to understand how the product supported different learning
+                  environments and where the experience needed to evolve.
                 </p>
-                <blockquote className="campaign-pullquote">
-                  <p>
-                    &ldquo;Kids don&apos;t just consume the story. They become participants in the
-                    world.&rdquo;
+                <p>
+                  Educator feedback informed priorities around assessment visibility,
+                  classroom management, guided activities and reporting.
+                </p>
+              </div>
+              <div className={visual.fullBleed}>
+                <img
+                  src={PILOT_IMAGE}
+                  alt="Caiden's Courage pilot partnership page inviting schools and camps to test the classroom experience."
+                  width={3456}
+                  height={1744}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className={visual.validationGrid}>
+                <article className={visual.validationCard}>
+                  <p className={visual.validationIndex}>01</p>
+                  <h3 className={visual.validationTitle}>Classroom pilots</h3>
+                  <p className={visual.validationCopy}>
+                    Introducing the physical and digital experience into real educational
+                    environments.
                   </p>
-                </blockquote>
-              </article>
-
-              <div
-                className="campaign-ecosystem-map"
-                aria-label="Campaign ecosystem: Story through Licensing"
-              >
-                <div className="campaign-map-flow">
-                  <CampaignMapNode title="Story" className="campaign-map-node--story" />
-                  <span
-                    className="campaign-map-connector campaign-map-connector--vertical"
-                    aria-hidden
-                  />
-                  <div className="campaign-map-branch">
-                    <CampaignMapNode title="Social" />
-                    <span
-                      className="campaign-map-connector campaign-map-connector--horizontal"
-                      aria-hidden
-                    />
-                    <CampaignMapNode title="Community" />
-                  </div>
-                  <span
-                    className="campaign-map-connector campaign-map-connector--vertical"
-                    aria-hidden
-                  />
-                  <CampaignMapNode title="Interactive" />
-                  <span
-                    className="campaign-map-connector campaign-map-connector--vertical"
-                    aria-hidden
-                  />
-                  <div className="campaign-map-branch">
-                    <CampaignMapNode title="Merch" />
-                    <span
-                      className="campaign-map-connector campaign-map-connector--horizontal"
-                      aria-hidden
-                    />
-                    <CampaignMapNode title="Licensing" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="campaign-label-strip" aria-label="Campaign activation channels">
-              <div className="campaign-label-strip-row campaign-label-strip-row--offset">
-                {campaignChips.slice(0, 4).map((chip) => (
-                  <span key={chip} className="campaign-chip">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-              <div className="campaign-label-strip-row">
-                {campaignChips.slice(4).map((chip) => (
-                  <span key={chip} className="campaign-chip">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="activation-editorial" aria-labelledby="activation-cadence-heading">
-              <p id="activation-cadence-heading" className="activation-label">
-                Year-Round Activation Cadence
-              </p>
-              <div className="activation-grid">
-                {activationCadence.map((item) => (
-                  <article key={item.quarter} className="activation-card">
-                    <p className="activation-micro-label">{item.microLabel}</p>
-                    <h3 className="activation-heading">
-                      <span className="activation-quarter-dot" aria-hidden />
-                      {item.quarter} — {item.title}
-                    </h3>
-                    <p className="activation-copy">{item.focus}</p>
-                    <ul
-                      className="activation-tags"
-                      aria-label={`${item.title} activation tags`}
-                    >
-                      {item.tags.map((tag) => (
-                        <li key={tag}>
-                          <span className="activation-tag">{tag}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 8 — Visual + Creative Direction */}
-        <section
-          className="case-section section-spacing case-caiden-section-visual"
-          aria-labelledby="visual-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="visual-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Visual + Creative Direction
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>Technology only works when people want to enter the experience.</p>
-              <p>
-                The visual system, animation language, characters, motion, interfaces, and
-                physical touchpoints were designed as one creative system so the technology
-                never felt separate from the world it supported.
-              </p>
-              <p>
-                The visual language blended cinematic storytelling, anime-inspired framing,
-                emotional realism, modern youth culture, and premium entertainment branding —
-                making the product feel closer to a premium streaming IP or interactive world
-                than traditional children&apos;s publishing.
-              </p>
-            </div>
-
-            <ul
-              className="case-tags case-caiden-visual-tags"
-              aria-label="Visual direction pillars"
-            >
-              {visualPillars.map((label) => (
-                <li key={label}>{label}</li>
-              ))}
-            </ul>
-
-            <figure className="case-caiden-media-figure case-caiden-media-figure--wide">
-              <img
-                src={VISUAL_CREATIVE_DIRECTION}
-                alt="Caiden's Courage visual and creative direction — cinematic storytelling, character design, and brand system"
-                loading="lazy"
-                decoding="async"
-                width={1600}
-                height={900}
-              />
-            </figure>
-          </div>
-        </section>
-
-        {/* 9 — Brand Language */}
-        <section
-          className="case-section case-section-dark section-spacing"
-          aria-labelledby="merch-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="merch-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Brand Language
-            </h2>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              The same system thinking extended into the visual and physical language of the
-              product, creating consistency across interfaces, publishing, merchandise,
-              animation, and real-world experiences.
-            </p>
-            <div className="case-caiden-slogans">
-              {sloganChips.map((slogan) => (
-                <span key={slogan} className="slogan-chip">
-                  {slogan}
-                </span>
-              ))}
-            </div>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              The goal was to create a brand language kids could emotionally identify with — not
-              just consume.
-            </p>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              Courage sweaters and four Focus Is Your Flame T-shirt designs were produced
-              with apparel partners, from graphic development and stakeholder review through
-              physical production.
-            </p>
-            <figure className="case-caiden-media-figure case-caiden-media-figure--wide case-caiden-merch-mockup">
-              <img
-                src={MERCH_MOCKUP}
-                alt="Caiden's Courage brand language across digital experiences and apparel, including Focus Is Your Flame garment graphics."
-                loading="lazy"
-                decoding="async"
-                width={1600}
-                height={900}
-              />
-            </figure>
-          </div>
-        </section>
-
-        {/* 10 — Participation Culture */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="community-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="community-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              Participation Culture
-            </h2>
-            <p className="case-caiden-hashtag">#FindYourFlame</p>
-            <p className="case-body case-section-lead">
-              The product was designed to move participation beyond the screen. Community
-              prompts, creative activities, physical artifacts, and shared experiences gave
-              users ways to contribute back to the world rather than only consume it.
-            </p>
-            <figure className="case-caiden-media-figure case-caiden-media-figure--wide case-caiden-community-strategy-figure">
-              <img
-                src={COMMUNITY_STRATEGY_IMAGE}
-                alt="Caiden's Courage participation culture — #FindYourFlame and audience contribution"
-                loading="lazy"
-                decoding="async"
-                width={1600}
-                height={900}
-              />
-            </figure>
-          </div>
-        </section>
-
-        {/* Data + Iteration */}
-        <section
-          className="case-section case-section-dark section-spacing"
-          aria-labelledby="data-iteration-heading"
-        >
-          <div className={styles.inner}>
-            <p className="case-caiden-ecosystem-stack-eyebrow">Data + Iteration</p>
-            <h2
-              id="data-iteration-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Closing the Loop With Real Behavior
-            </h2>
-            <div className="case-body case-section-prose">
-              <p className="case-section-lead case-section-lead--muted">
-                Shipping the platform wasn&apos;t the end of the design process. I built
-                SQL-based reporting and analytics workflows to understand how students and
-                educators were actually using the experience — including participation,
-                mission completion, progression, rewards, and assessment activity.
-              </p>
-              <p className="case-section-lead case-section-lead--muted">
-                Those signals helped identify friction, validate interaction decisions, and
-                inform what the product needed next.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Real-World Validation */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="real-world-validation-heading"
-        >
-          <div className={styles.inner}>
-            <p className="platform-systems-label">Real-World Validation</p>
-            <h2
-              id="real-world-validation-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              From Working Prototype to Real Users
-            </h2>
-            <div className="case-body case-section-prose">
-              <p>
-                The system moved beyond prototype into a live learning environment. During
-                the Summer 2026 pilot, students interacted with the story, missions, rewards,
-                and supporting learning experiences while educators used the program tools
-                around them.
-              </p>
-              <p>
-                That real-world usage created the feedback loop I wanted from the beginning:
-                build, observe, learn, and improve.
-              </p>
-              <p className="platform-systems-label">
-                Blue Ribbon Results Academy · Summer 2026 Pilot
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 11 — My Role */}
-        <section
-          className="case-section case-section-dark section-spacing"
-          aria-labelledby="role-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="role-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              My Role: Director, Creative Technology
-            </h2>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              I directed the intersection of product strategy, experience design, creative
-              systems, and technical prototyping — moving between vision, architecture,
-              working software, creative direction, data, and real-world implementation.
-            </p>
-            <div className="case-caiden-role-groups" aria-label="Role capabilities">
-              {roleGroups.map((group) => (
-                <div key={group.label} className="case-caiden-role-group">
-                  <p className="case-caiden-ecosystem-stack-eyebrow">{group.label}</p>
-                  <ul className="case-role-tags" aria-label={`${group.label} capabilities`}>
-                    {group.tags.map((tag) => (
-                      <li key={tag} className="case-role-tag">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="case-section section-spacing" aria-labelledby="ffa-roadmap-heading">
-          <div className={styles.inner}>
-            <p className="case-overview-kicker">Go-to-Market Strategy</p>
-            <h2 id="ffa-roadmap-heading" className="display-heading display-heading-md">
-              From pilot to platform.
-            </h2>
-            <ol className="ffa-road">
-              <li className="ffa-stage ffa-stage-current" aria-current="step">
-                <p className="ffa-index">01</p>
-                <h3>Pilot Validation</h3>
-                <p>School pilots, teacher feedback and baseline assessments.</p>
-                <p className="ffa-status">Underway</p>
-              </li>
-              <li className="ffa-stage">
-                <p className="ffa-index">02</p>
-                <h3>Educator Adoption</h3>
-                <p>Curriculum delivery, classroom onboarding and facilitator tools.</p>
-              </li>
-              <li className="ffa-stage">
-                <p className="ffa-index">03</p>
-                <h3>Institutional Sales</h3>
-                <p>School partnerships, annual licensing and implementation.</p>
-              </li>
-              <li className="ffa-stage">
-                <p className="ffa-index">04</p>
-                <h3>Market Expansion</h3>
-                <p>School-level expansion, renewals and district opportunities.</p>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        {/* 12 — Outcomes */}
-        <section
-          className="case-section section-spacing"
-          aria-labelledby="outcomes-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="outcomes-heading"
-              className="case-heading display-heading display-heading-xl"
-            >
-              Outcomes
-            </h2>
-
-            <div className="case-outcome-grid">
-              {outcomeCards.map((outcome) => (
-                <article
-                  key={outcome.category}
-                  className="case-card case-card--light case-outcome-card"
-                >
-                  <span className="case-outcome-card-index">{outcome.category}</span>
-                  <h3 className="case-card-title">{outcome.title}</h3>
-                  <p className="case-card-body">{outcome.body}</p>
                 </article>
-              ))}
+                <article className={visual.validationCard}>
+                  <p className={visual.validationIndex}>02</p>
+                  <h3 className={visual.validationTitle}>Educator feedback</h3>
+                  <p className={visual.validationCopy}>
+                    Understanding classroom workflows, reporting needs and the challenges of
+                    supporting different learners.
+                  </p>
+                </article>
+                <article className={visual.validationCard}>
+                  <p className={visual.validationIndex}>03</p>
+                  <h3 className={visual.validationTitle}>Product iteration</h3>
+                  <p className={visual.validationCopy}>
+                    Translating feedback into product requirements and improvements to
+                    facilitator experiences.
+                  </p>
+                </article>
+              </div>
+              <article className={visual.validationCard} style={{ marginTop: "1.25rem" }}>
+                <p className={visual.validationIndex}>04</p>
+                <h3 className={visual.validationTitle}>Continued evaluation</h3>
+                <p className={visual.validationCopy}>
+                  Identifying opportunities to improve learning visibility, engagement and
+                  product usability. These remain development priorities, distinct from
+                  capabilities already in the product.
+                </p>
+              </article>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 13 — Creative Takeaway */}
-        <section
-          className="case-section case-section-dark section-spacing"
-          aria-labelledby="takeaway-heading"
-        >
-          <div className={styles.inner}>
-            <h2
-              id="takeaway-heading"
-              className="case-heading display-heading display-heading--light display-heading-xl"
-            >
-              Creative Takeaway
-            </h2>
-            <p className="case-body case-section-lead case-section-lead--muted">
-              The most interesting creative technology doesn&apos;t start with technology. It
-              starts with a human experience worth building — then uses product thinking,
-              design, code, AI, data, and storytelling to make that experience real.
-            </p>
-            <p className="case-caiden-statement case-caiden-final-statement">
-              I didn&apos;t design an app.
-              <br />
-              I directed a system.
-            </p>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section
-          className="case-cta case-caiden-cta section-spacing"
-          aria-labelledby="caiden-cta-heading"
-        >
-          <div className={`${styles.inner} case-caiden-cta-inner`}>
-            <h2
-              id="caiden-cta-heading"
-              className="case-heading display-heading display-heading-xl case-caiden-cta-heading"
-            >
-              Explore the world of Caiden&apos;s Courage
-            </h2>
-            <p className="case-caiden-cta-subbody">
-              Explore the connected story, product, and interactive experiences behind the
-              system.
-            </p>
-            <p className={visual.crossLink}>
-              <a href="https://tdstills.com/projects/caidens-courage">
-                Explore the creative direction and brand experience →
-              </a>
-            </p>
-            <div className="case-caiden-cta-actions">
-              <a
-                href="https://caidenscourage.com/"
-                className="case-caiden-cta-primary"
-                target="_blank"
-                rel="noopener noreferrer"
+          <section
+            className="case-section section-spacing"
+            aria-labelledby="caiden-learned-heading"
+          >
+            <div className={styles.inner}>
+              <p className="platform-systems-label">What I Learned</p>
+              <h2
+                id="caiden-learned-heading"
+                className="display-heading display-heading-md"
               >
-                Explore Caiden&apos;s Courage
-              </a>
-              <Link href="/content-strategy#stories" className="case-caiden-cta-secondary">
-                Back to Content Strategy
-              </Link>
-              <Link href="/#contact" className="case-caiden-cta-secondary">
-                Get in Touch
-              </Link>
+                Building the product meant understanding
+                <br />
+                the entire experience.
+              </h2>
+              <div className={`case-body case-section-prose ${visual.sectionLead}`}>
+                <p>
+                  Creating Caiden&apos;s Courage required me to move between product
+                  strategy, design, engineering, storytelling and commercialization.
+                </p>
+                <p>
+                  Every decision connected back to the people using the product, from the
+                  child opening the book to the educator managing a classroom.
+                </p>
+                <p>
+                  The experience strengthened my approach to building products from the
+                  ground up, validating ideas in real environments and translating feedback
+                  into a product roadmap.
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
+
+          <section
+            className="case-cta case-caiden-cta section-spacing"
+            aria-labelledby="caiden-cta-heading"
+          >
+            <div className={`${styles.inner} case-caiden-cta-inner`}>
+              <h2
+                id="caiden-cta-heading"
+                className="case-heading display-heading display-heading-xl case-caiden-cta-heading"
+              >
+                Continue exploring the product
+              </h2>
+              <p className="case-caiden-cta-subbody">
+                Review the live learning platform, or continue to related product work.
+              </p>
+              <p className={visual.crossLink}>
+                <a href="https://tdstills.com/projects/caidens-courage">
+                  Explore the creative direction and brand experience →
+                </a>
+              </p>
+              <div className="case-caiden-cta-actions">
+                <a
+                  href="https://caidenscourage.com/"
+                  className="case-caiden-cta-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore Caiden&apos;s Courage
+                </a>
+                <Link href="/work/genius-sports" className="case-caiden-cta-secondary">
+                  Genius Sports
+                </Link>
+                <Link href="/work/amira-learning" className="case-caiden-cta-secondary">
+                  Amira AI Learning
+                </Link>
+                <Link href="/#contact" className="case-caiden-cta-secondary">
+                  Get in Touch
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
+      </CaseStudyLightboxProvider>
     </div>
   );
 }
