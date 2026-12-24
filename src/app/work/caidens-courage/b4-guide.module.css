@@ -18,10 +18,16 @@
 }
 
 .guideSky {
-  background: url("/images/Selected%20Works/caidencourage/images/B-4%20units_Interaction/focusflame_game_background.webp")
+  background: url("/images/Selected%20Works/caidencourage/images/B-4%20units_Interaction/focusflame_game_background-828.webp")
     center / cover no-repeat;
   filter: blur(4px) saturate(0.82);
   transform: scale(1.08);
+}
+
+@media (min-width: 829px) {
+  .guideSky {
+    background-image: url("/images/Selected%20Works/caidencourage/images/B-4%20units_Interaction/focusflame_game_background-1280.webp");
+  }
 }
 
 .guideShade {
