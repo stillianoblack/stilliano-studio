@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Nunito } from "next/font/google";
+import { ResponsiveImg } from "../../ResponsiveImg";
 import styles from "./b4-guide.module.css";
 
 const nunito = Nunito({
@@ -62,8 +63,13 @@ function GuideCard({
 }) {
   const [hot, setHot] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [loadAlt, setLoadAlt] = useState(false);
   const engaged = hot || locked;
   const shown = engaged || ambient;
+
+  if (shown && !loadAlt) {
+    setLoadAlt(true);
+  }
 
   useEffect(() => {
     onEngagedChange(id, engaged);
@@ -87,20 +93,27 @@ function GuideCard({
       }}
     >
       <span className={styles.guideStage}>
-        <img
+        <ResponsiveImg
           className={`${styles.guideIdle} ${shown ? styles.guideHidden : ""}`}
           src={idle}
+          sizes="(max-width: 768px) 90vw, 280px"
           alt=""
           width={1200}
           height={680}
+          loading="lazy"
+          decoding="async"
         />
-        <img
-          className={`${styles.guideAlt} ${shown ? styles.guideShown : ""}`}
-          src={alternate}
-          alt=""
-          width={1300}
-          height={1537}
-        />
+        {loadAlt ? (
+          <ResponsiveImg
+            className={`${styles.guideAlt} ${shown ? styles.guideShown : ""}`}
+            src={alternate}
+            sizes="(max-width: 768px) 90vw, 280px"
+            alt=""
+            width={1300}
+            height={1537}
+            decoding="async"
+          />
+        ) : null}
         <span className={styles.guideBadge}>{label}</span>
       </span>
       <span className={styles.guideCaption}>{description}</span>

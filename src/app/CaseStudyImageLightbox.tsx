@@ -14,6 +14,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import styles from "./case-study-lightbox.module.css";
+import { responsiveImgProps } from "@/data/caiden-responsive";
 
 export type CaseStudyLightboxItem = {
   id: string;
@@ -404,6 +405,10 @@ export function CaseStudyExpandableFigure({
         : preview === "phone"
           ? styles.phonePanel
           : styles.media;
+  const previewMedia = responsiveImgProps(
+    src,
+    "(max-width: 768px) 100vw, min(1120px, 92vw)",
+  );
 
   return (
     <figure className={`case-montage-artifact-figure ${className}`.trim()}>
@@ -424,7 +429,7 @@ export function CaseStudyExpandableFigure({
           {preview === "phone" ? (
             <span className={styles.phoneFrame}>
               <img
-                src={src}
+                {...previewMedia}
                 alt={alt}
                 width={width}
                 height={height}
@@ -434,7 +439,7 @@ export function CaseStudyExpandableFigure({
             </span>
           ) : (
             <img
-              src={src}
+              {...previewMedia}
               alt={alt}
               width={width}
               height={height}

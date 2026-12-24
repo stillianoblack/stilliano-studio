@@ -84,16 +84,9 @@ export default function Home() {
           className={`${homeStyles.tlSection} ${homeStyles.homeSelectedWorkSection}`}
           aria-labelledby="selected-work-heading"
         >
-          <div className={styles.inner}>
-            <p className={homeStyles.sectionEyebrow}>Selected Work</p>
-            <h2 id="selected-work-heading" className={homeStyles.tlHeadingWide}>
-              Product and design leadership across complex customer experiences.
-            </h2>
-            <p className={homeStyles.tlLead}>
-              Featured work spanning enterprise architecture, fan engagement,
-              streaming platforms, and 0-to-1 learning technology.
-            </p>
-          </div>
+          <h2 id="selected-work-heading" className="executive-summary-sr-only">
+            Selected Work
+          </h2>
           <HomeWorkGrid />
           <div className={`${styles.inner} ${homeStyles.viewAllWork}`}>
             <Link href="/product" className={homeStyles.viewAllWorkLink}>

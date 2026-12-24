@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { buildPageMetadata } from "@/data/site-seo";
 import { CaseCinematicVideo } from "../../CaseCinematicVideo";
 import { CaseStudyImpactMetrics } from "@/app/CaseStudyImpactMetrics";
@@ -8,6 +9,8 @@ import {
   CaseStudyExpandableFigure,
   CaseStudyLightboxProvider,
 } from "@/app/CaseStudyImageLightbox";
+import { ResponsiveImg } from "../../ResponsiveImg";
+import { responsiveImage } from "@/data/caiden-responsive";
 import { B4Guide } from "./B4Guide";
 import { CaidenEcosystemDiagram } from "./CaidenEcosystemDiagram";
 import visual from "./caiden-case.module.css";
@@ -86,14 +89,25 @@ const productFacts = [
 ] as const;
 
 export default function CaidensCourageCaseStudyPage() {
+  const hero = responsiveImage(HERO_IMAGE);
+  if (hero) {
+    preload(hero.src, {
+      as: "image",
+      imageSrcSet: hero.srcSet,
+      imageSizes: "100vw",
+      fetchPriority: "high",
+    });
+  }
+
   return (
     <div className="case-page case-page--caiden">
       <CaseStudyLightboxProvider>
         <main>
           <section className="case-hero" aria-label="Caiden's Courage case study">
             <picture className="case-hero-media">
-              <img
+              <ResponsiveImg
                 src={HERO_IMAGE}
+                sizes="100vw"
                 alt="Caiden's Courage mobile interfaces arranged around the central B-4 Focus Flight Simulator screen."
                 width={2250}
                 height={1500}
@@ -185,7 +199,7 @@ export default function CaidensCourageCaseStudyPage() {
                   height={4000}
                   className={visual.challengeFigure}
                 />
-                <img
+                <ResponsiveImg
                   className={visual.challengeImage}
                   src={HANDHELD_IMAGE}
                   alt="Caiden's Courage mobile dashboard displaying weekly challenges, learning activities and personalized progress on a handheld device."
@@ -414,7 +428,7 @@ export default function CaidensCourageCaseStudyPage() {
                     The student experience was designed to remain recognizable across
                     desktop, tablet and phone.
                   </p>
-                  <img
+                  <ResponsiveImg
                     className={visual.nativeImage}
                     src={STUDENT_PLATFORM_IMAGE}
                     alt="Caiden's Courage student platform shown across desktop, laptop and phone."
@@ -576,7 +590,7 @@ export default function CaidensCourageCaseStudyPage() {
                   context, and facilitators receive classroom status.
                 </p>
               </div>
-              <img
+              <ResponsiveImg
                 className={visual.nativeImage}
                 src={B4_SHEET_IMAGE}
                 alt="B-4 character variations for student, facilitator and family experiences."
@@ -621,7 +635,7 @@ export default function CaidensCourageCaseStudyPage() {
                 className={visual.collageFigure}
               />
               <div className={visual.systemGrid}>
-                <img
+                <ResponsiveImg
                   src={BRAND_SYSTEM_IMAGE}
                   alt="Caiden's Courage design system covering color, typography, character applications and interface patterns."
                   width={2880}
@@ -629,7 +643,7 @@ export default function CaidensCourageCaseStudyPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <img
+                <ResponsiveImg
                   src={BRAND_CARDS_IMAGE}
                   alt="Caiden's Courage interface and brand cards showing reusable visual components."
                   width={1920}
@@ -717,7 +731,7 @@ export default function CaidensCourageCaseStudyPage() {
                 </p>
               </div>
               <div className={visual.fullBleed}>
-                <img
+                <ResponsiveImg
                   src={BOOK_IMAGE}
                   alt="Caiden Vale and the Focus Flame graphic novel, shown open and closed as a manufactured physical product."
                   width={5680}
@@ -727,7 +741,7 @@ export default function CaidensCourageCaseStudyPage() {
                 />
               </div>
               <div className={visual.commerceGrid}>
-                <img
+                <ResponsiveImg
                   src={PACKAGING_IMAGE}
                   alt="Caiden's Courage physical product packaging."
                   width={3174}
@@ -735,7 +749,7 @@ export default function CaidensCourageCaseStudyPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <img
+                <ResponsiveImg
                   src={COURAGE_BOXES_IMAGE}
                   alt="Caiden's Courage Courage Box packaging and physical product set."
                   width={1728}
@@ -743,7 +757,7 @@ export default function CaidensCourageCaseStudyPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <img
+                <ResponsiveImg
                   src={COMIC_CON_IMAGE}
                   alt="Caiden's Courage presented at LA Comic Con."
                   width={1728}
@@ -751,7 +765,7 @@ export default function CaidensCourageCaseStudyPage() {
                   loading="lazy"
                   decoding="async"
                 />
-                <img
+                <ResponsiveImg
                   src={COMMERCE_IMAGE}
                   alt="Caiden's Courage customer-facing website and commerce experience."
                   width={1600}
@@ -787,7 +801,7 @@ export default function CaidensCourageCaseStudyPage() {
                 </p>
               </div>
               <div className={visual.fullBleed}>
-                <img
+                <ResponsiveImg
                   src={PILOT_IMAGE}
                   alt="Caiden's Courage pilot partnership page inviting schools and camps to test the classroom experience."
                   width={3456}

@@ -940,11 +940,12 @@
 }
 
 .homeSelectedWorkSection {
+  padding-top: clamp(2.75rem, 6vw, 4.25rem);
   padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
 }
 
 .homeSelectedWork {
-  padding-top: clamp(2.25rem, 5vw, 3.5rem);
+  padding-top: 0;
 }
 
 .homeSelectedWork :global(.featuredStack) {

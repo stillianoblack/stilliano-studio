@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { portfolioWorkItems, type PortfolioWorkItem } from "@/data/portfolio-work";
+import { ResponsiveImg } from "./ResponsiveImg";
 import { WorkModal, type WorkModalProject } from "./WorkModal";
 
 function isExternalHref(href: string) {
@@ -21,9 +22,10 @@ function MoreWorkCard({
     <>
       <div className="more-work-card-media-wrap">
         {item.image ? (
-          <img
+          <ResponsiveImg
             className="more-work-card-media"
             src={item.image}
+            sizes="(max-width: 768px) 80vw, 360px"
             alt=""
             loading="lazy"
             decoding="async"
